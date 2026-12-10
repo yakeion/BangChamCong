@@ -209,10 +209,10 @@ background: #94a3b8;
 border-radius: 4px;
 }
 table.att-table {
-table-layout: fixed;
+table-layout: auto;
 border-collapse: separate;
 border-spacing: 0;
-width: max-content;
+width: auto;
 user-select: none;
 -webkit-tap-highlight-color: transparent;
 }
@@ -224,9 +224,8 @@ vertical-align: middle;
 .col-sticky-1 {
 position: sticky;
 left: 0px;
-width: 44px;
-min-width: 44px;
-max-width: 44px;
+padding: 0 5px;
+white-space: nowrap;
 background-color: #ffffff;
 background-clip: border-box;
 box-shadow: -1px 0 0 #ffffff;
@@ -237,10 +236,8 @@ text-align: center;
 }
 .col-sticky-2 {
 position: sticky;
-left: 44px;
-width: 145px;
-min-width: 145px;
-max-width: 145px;
+left: 0px;
+white-space: nowrap;
 background-color: #ffffff;
 background-clip: border-box;
 box-shadow: -1px 0 0 #cbd5e1;
@@ -250,10 +247,9 @@ z-index: 10;
 }
 .col-sticky-3 {
 position: sticky;
-left: 189px;
-width: 52px;
-min-width: 52px;
-max-width: 52px;
+left: 0px;
+padding: 0 6px;
+white-space: nowrap;
 background-color: #ffffff;
 background-clip: border-box;
 box-shadow: -1px 0 0 #cbd5e1;
@@ -268,10 +264,11 @@ top: 0px;
 z-index: 30;
 background-color: #ffffff;
 box-shadow: -1px 0 0 #ffffff, 0 -1px 0 #ffffff;
-font-size: 16px;
+font-size: 14.5px;
 font-weight: 700;
 color: #0f172a;
-height: 68px;
+height: 56px;
+padding: 0 5px;
 }
 thead th.col-sticky-2,
 thead th.col-sticky-3 {
@@ -280,20 +277,21 @@ top: 0px;
 z-index: 30;
 background-color: #ffffff;
 box-shadow: -1px 0 0 #cbd5e1, 0 -1px 0 #ffffff;
-font-size: 16px;
+font-size: 14.5px;
 font-weight: 700;
 color: #0f172a;
-height: 68px;
+height: 56px;
+padding: 0 6px;
 }
 thead tr.row-days th.day-header {
 position: sticky;
 top: 0px;
 z-index: 20;
-width: 44px;
-min-width: 44px;
-max-width: 44px;
-height: 34px;
-font-size: 14px;
+min-width: 28px;
+height: 28px;
+padding: 0 4px;
+white-space: nowrap;
+font-size: 13.5px;
 font-weight: 700;
 text-align: center;
 background-color: #9bc2e6;
@@ -304,13 +302,13 @@ border-bottom: 1px solid #cbd5e1;
 }
 thead tr.row-weekdays th.weekday-header {
 position: sticky;
-top: 34px;
+top: 28px;
 z-index: 20;
-width: 44px;
-min-width: 44px;
-max-width: 44px;
-height: 34px;
-font-size: 13.5px;
+min-width: 28px;
+height: 28px;
+padding: 0 4px;
+white-space: nowrap;
+font-size: 13px;
 font-weight: 700;
 text-align: center;
 background-color: #ddebf7;
@@ -334,8 +332,8 @@ border-right: 1px solid #334155;
 border-bottom: 1px solid #334155;
 }
 tbody tr td {
-height: 40px;
-font-size: 15px;
+height: 34px;
+font-size: 14px;
 }
 tbody tr:hover td.col-sticky-1,
 tbody tr:hover td.col-sticky-2,
@@ -347,7 +345,7 @@ color: #1e293b;
 font-weight: 500;
 }
 td.name-cell {
-padding: 0 8px 0 10px;
+padding: 0 6px;
 }
 .name-flex {
 display: flex;
@@ -359,10 +357,8 @@ width: 100%;
 .worker-name-text {
 color: #1d4ed8;
 font-weight: 500;
-font-size: 15px;
+font-size: 14px;
 white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
 cursor: pointer;
 flex: 1;
 }
@@ -392,15 +388,15 @@ background-color: #fee2e2;
 td.nc-cell {
 color: #dc2626;
 font-weight: 700;
-font-size: 15.5px;
+font-size: 14.5px;
 }
 td.day-cell {
-width: 44px;
-min-width: 44px;
-max-width: 44px;
+min-width: 28px;
+padding: 0 4px;
+white-space: nowrap;
 text-align: center;
 font-weight: 600;
-font-size: 15px;
+font-size: 14px;
 background-color: #ffffff;
 color: #0f172a;
 border-right: 1px solid #cbd5e1;
@@ -837,48 +833,24 @@ max-height: 75vh;
 -webkit-overflow-scrolling: touch;
 }
 table.tc-table {
-width: 100%;
-min-width: 570px;
-table-layout: fixed;
+width: auto;
+table-layout: auto;
 border-collapse: collapse;
 }
 table.tc-table th,
 table.tc-table td {
-padding: 7px 8px;
+padding: 5px 7px;
 border-bottom: 1px solid #cbd5e1;
 border-right: 1px solid #cbd5e1;
 text-align: center;
-font-size: 14px;
+font-size: 13.5px;
 font-weight: 600;
 vertical-align: middle;
-}
-table.tc-table th:nth-child(1),
-table.tc-table td:nth-child(1) {
-width: 42px;
-}
-table.tc-table th:nth-child(2),
-table.tc-table td:nth-child(2) {
-width: 44px;
+white-space: nowrap;
 }
 table.tc-table th:nth-child(3),
 table.tc-table td:nth-child(3) {
-width: 125px;
 text-align: left;
-white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
-}
-table.tc-table th:nth-child(4),
-table.tc-table td:nth-child(4) {
-width: 44px;
-}
-table.tc-table th:nth-child(5),
-table.tc-table td:nth-child(5),
-table.tc-table th:nth-child(6),
-table.tc-table td:nth-child(6),
-table.tc-table th:nth-child(7),
-table.tc-table td:nth-child(7) {
-width: 105px;
 }
 table.tc-table th:last-child,
 table.tc-table td:last-child {
@@ -894,8 +866,8 @@ z-index: 5;
 }
 .tc-id-plain {
 display: inline-block;
-min-width: 28px;
-min-height: 22px;
+min-width: 18px;
+min-height: 20px;
 padding: 1px 2px;
 border-radius: 4px;
 cursor: text;
@@ -906,15 +878,15 @@ outline: 1px solid #2563eb;
 background-color: #eff6ff;
 }
 .tc-tam-ung-plain {
-width: 100%;
-max-width: 96px;
-height: 24px;
-padding: 0 4px;
+width: 2ch;
+min-width: 100%;
+height: 22px;
+padding: 0 2px;
 border: none;
 background: transparent;
 text-align: center;
 font-family: inherit;
-font-size: 14px;
+font-size: 13.5px;
 font-weight: 600;
 color: #1d4ed8;
 outline: none;
@@ -1024,11 +996,7 @@ Tổng công tháng: <span class="summary-total" id="totalMonthNCVal">19</span>
 </div>
 <div class="table-wrapper" id="tableWrapper">
 <table class="att-table" id="attendanceTable">
-<colgroup id="tableColGroup">
-<col style="width: 44px;">
-<col style="width: 145px;">
-<col style="width: 52px;">
-</colgroup>
+<colgroup id="tableColGroup"></colgroup>
 <thead>
 <tr class="row-days" id="headerDaysRow">
 <th rowspan="2" class="col-sticky-1">STT</th>
@@ -1353,10 +1321,7 @@ const colGroup = document.getElementById('tableColGroup');
 const headerDaysRow = document.getElementById('headerDaysRow');
 const headerWeekdaysRow = document.getElementById('headerWeekdaysRow');
 const tbody = document.getElementById('attendanceBody');
-colGroup.innerHTML =
-'<col style="width: 44px;">' +
-'<col style="width: 145px;">' +
-'<col style="width: 52px;">';
+colGroup.innerHTML = '';
 while (headerDaysRow.children.length > 3) {
 headerDaysRow.removeChild(headerDaysRow.lastChild);
 }
@@ -1368,7 +1333,6 @@ const wd = getVietnameseWeekday(year, month, d);
 const isToday = year === todayNow.getFullYear() && month === todayNow.getMonth() + 1 && d === todayNow.getDate();
 daysList.push({ day: d, label: wd.label, isSunday: wd.isSunday, isToday: isToday });
 const col = document.createElement('col');
-col.style.width = '44px';
 colGroup.appendChild(col);
 const thDay = document.createElement('th');
 thDay.textContent = String(d);
@@ -1388,6 +1352,7 @@ emptyTd.colSpan = 3 + daysInMonth;
 emptyTd.textContent = 'Chưa có nhân công nào. Nhập tên vào ô phía trên và bấm "+ Thêm" để bắt đầu.';
 emptyTr.appendChild(emptyTd);
 tbody.appendChild(emptyTr);
+syncStickyOffsets();
 updateSummary();
 if (typeof window.renderTienCongTable === 'function') {
 window.renderTienCongTable();
@@ -1477,11 +1442,28 @@ tr.appendChild(tdDay);
 });
 tbody.appendChild(tr);
 });
+syncStickyOffsets();
 updateSummary();
 if (typeof window.renderTienCongTable === 'function') {
 window.renderTienCongTable();
 }
 }
+function syncStickyOffsets() {
+const table = document.getElementById('attendanceTable');
+if (!table) return;
+const th1 = table.querySelector('thead th.col-sticky-1');
+const th2 = table.querySelector('thead th.col-sticky-2');
+if (!th1 || !th2) return;
+const w1 = th1.getBoundingClientRect().width;
+const w2 = th2.getBoundingClientRect().width;
+table.querySelectorAll('.col-sticky-2').forEach(function (el) {
+el.style.left = w1 + 'px';
+});
+table.querySelectorAll('.col-sticky-3').forEach(function (el) {
+el.style.left = (w1 + w2) + 'px';
+});
+}
+window.addEventListener('resize', syncStickyOffsets);
 document.getElementById('addWorkerForm').addEventListener('submit', function (e) {
 e.preventDefault();
 const input = document.getElementById('workerNameInput');
@@ -1545,6 +1527,7 @@ wrapper.classList.toggle('table-locked', window.tableLocked);
 lockBtn.classList.toggle('is-open', !window.tableLocked);
 lockBtn.textContent = window.tableLocked ? '🔒 Mở' : '🔓 Đóng';
 lockBtn.title = window.tableLocked ? 'Mở khóa để nhập liệu' : 'Đóng lại để chỉ xem';
+if (typeof syncStickyOffsets === 'function') syncStickyOffsets();
 }
 lockBtn.addEventListener('click', function () {
 window.tableLocked = !window.tableLocked;
@@ -1808,6 +1791,8 @@ inputTamUng.type = 'text';
 inputTamUng.inputMode = 'numeric';
 inputTamUng.className = 'tc-tam-ung-plain';
 inputTamUng.value = extra.tamUng ? formatInputComma(extra.tamUng) : '';
+inputTamUng.size = Math.max(inputTamUng.value.length, 1);
+inputTamUng.style.width = Math.max(inputTamUng.value.length + 1, 2) + 'ch';
 inputTamUng.addEventListener('input', function () {
 const formatted = formatInputComma(inputTamUng.value);
 extra.tamUng = formatted.replace(/,/g, '');
@@ -1815,6 +1800,8 @@ saveTcStore();
 if (inputTamUng.value !== formatted) {
 inputTamUng.value = formatted;
 }
+inputTamUng.size = Math.max(inputTamUng.value.length, 1);
+inputTamUng.style.width = Math.max(inputTamUng.value.length + 1, 2) + 'ch';
 const curRate = parseNum(rateInputEl ? rateInputEl.value : tcStore.rate);
 const curTienCong = Math.round(curRate * ncVal * 100) / 100;
 const curTamUng = parseNum(extra.tamUng);
