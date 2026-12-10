@@ -1,268 +1,2450 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bảng Chấm Công</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 10px; color: #333; background: #f8fafc; }
-        .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-        .tab-btn { padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-size: 13px; font-weight: bold; cursor: pointer; }
-        .tab-btn.active { background: #1e40af; color: #fff; border-color: #1e40af; }
-        .tab-panel { display: none; }
-        .tab-panel.active { display: block; }
-
-        .header { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-        .summary { border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 10px; background: #fff; font-size: 13px; font-weight: bold; }
-        .summary span { color: #1e40af; }
-        .summary .total { color: #b91c1c; }
-        .table-wrap { overflow-x: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; }
-        #t { border-collapse: separate; border-spacing: 0; font-size: 12.5px; text-align: center; }
-        #t th, #t td { padding: 6px 5px; min-width: 22px; box-shadow: inset -1px 0 #cbd5e1, inset 0 -1px #cbd5e1; }
-        #t tbody td { background: #fff; }
-        .sticky { position: sticky; z-index: 2; }
-        thead .sticky { z-index: 4; }
-        .col-stt { left: 0; width: 1%; white-space: nowrap; padding: 6px 4px; font-weight: bold; }
-        .col-ten { left: var(--stt-w, 32px); width: 1%; white-space: nowrap; text-align: left; padding: 6px 7px; font-weight: bold; color: #1d4ed8; }
-        .col-nc { left: calc(var(--stt-w, 32px) + var(--ten-w, 100px)); width: 1%; white-space: nowrap; padding: 6px 4px; font-weight: bold; color: #b91c1c; box-shadow: inset -2px 0 #6366f1, inset 0 -1px #cbd5e1; }
-        .d th { background: #93c5fd; color: #1e3a8a; font-size: 11.5px; }
-        .w th { background: #bfdbfe; color: #1e40af; font-size: 10.5px; }
-        #t th.cn, #t td.cn { background: #0f172a; color: #fff; }
-        .val { font-weight: bold; color: #334155; }
-        .val-cn { font-weight: bold; color: #fbbf24; }
-
-        .wage-wrap { overflow-x: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; }
-        #t-wage { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
-        #t-wage th, #t-wage td { padding: 8px 10px; border: 1px solid #cbd5e1; }
-        #t-wage thead th { background: #4472c4; color: #fff; font-weight: bold; }
-        #t-wage thead th.col-wage-ten { text-align: left; }
-        #t-wage thead th.col-wage-money { text-align: right; }
-        #t-wage tbody td { background: #fff; font-weight: 500; color: #1e293b; }
-        #t-wage tbody td.col-wage-ten { text-align: left; }
-        #t-wage tbody td.col-wage-nc { color: #1d4ed8; font-weight: bold; }
-        #t-wage tbody td.col-wage-money { text-align: right; color: #1d4ed8; font-weight: bold; }
-        #t-wage tfoot td { background: #d9e2f3; color: #dc2626; font-weight: bold; font-size: 13.5px; }
-        #t-wage tfoot td.col-wage-money { text-align: right; }
-
-        .wage-tools { display: flex; gap: 6px; margin-bottom: 10px; }
-        .wage-tools input { padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-size: 13px; box-sizing: border-box; min-width: 0; }
-        .wage-tools #wage-id { width: 34%; }
-        .wage-tools #wage-search { flex: 1; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d2440">
+<title>BCC YAKEN</title>
+<style>
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+background-color: #f1f5f9;
+color: #0f172a;
+padding: 10px;
+line-height: 1.4;
+-webkit-font-smoothing: antialiased;
+}
+.app-container {
+max-width: 1280px;
+margin: 0 auto;
+background-color: #ffffff;
+border-radius: 12px;
+border: 1px solid #cbd5e1;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+overflow: hidden;
+}
+.toolbar {
+padding: 12px;
+background-color: #ffffff;
+border-bottom: 1px solid #e2e8f0;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.add-form {
+display: flex;
+align-items: center;
+gap: 8px;
+flex: 1 1 280px;
+}
+.input-name {
+flex: 1;
+min-width: 0;
+height: 40px;
+padding: 0 12px;
+font-size: 15px;
+color: #0f172a;
+background-color: #ffffff;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+outline: none;
+transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input-name:focus {
+border-color: #2563eb;
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.btn {
+height: 40px;
+padding: 0 14px;
+font-size: 14px;
+font-weight: 600;
+border-radius: 8px;
+border: 1px solid transparent;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+white-space: nowrap;
+transition: background-color 0.15s, transform 0.05s;
+user-select: none;
+-webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+transform: scale(0.98);
+}
+.btn-primary {
+background-color: #2563eb;
+color: #ffffff;
+}
+.btn-primary:hover {
+background-color: #1d4ed8;
+}
+.controls-right {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+width: 100%;
+justify-content: space-between;
+}
+@media (min-width: 768px) {
+.controls-right {
+width: auto;
+justify-content: flex-end;
+}
+}
+.mp { position: relative; display: inline-flex; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; height: 40px; padding: 0 2px; }
+.mp button { border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 14px; color: #1e293b; height: 36px; cursor: pointer; }
+.mp .mp-arrow { width: 34px; font-size: 20px; }
+.mp .mp-label { min-width: 118px; }
+.mp-pop { position: absolute; top: 44px; left: 0; z-index: 50; width: 252px; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.mp-pop[hidden] { display: none; }
+.mp-year { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mp-year span { font-weight: 600; font-size: 14px; }
+.mp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mp-grid button { height: 38px; border-radius: 8px; background: #f1f5f9; font-size: 14px; }
+.mp-grid button.on { background: #dbeafe; color: #1d4ed8; }
+.action-buttons {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+}
+.btn-excel {
+background-color: #ecfdf5;
+color: #047857;
+border-color: #a7f3d0;
+}
+.btn-excel:hover {
+background-color: #d1fae5;
+}
+.btn-lock {
+background-color: #fef3c7;
+color: #92400e;
+border-color: #fcd34d;
+}
+.btn-lock.is-open {
+background-color: #dcfce7;
+color: #166534;
+border-color: #86efac;
+}
+.table-locked .btn-del-worker { display: none; }
+.table-locked .worker-name-text { pointer-events: none; }
+.table-locked .day-cell { cursor: default; }
+.btn-danger-outline {
+background-color: #fff1f2;
+color: #be123c;
+border-color: #fda4af;
+}
+.btn-danger-outline:hover {
+background-color: #ffe4e6;
+}
+.sub-bar {
+padding: 10px 12px;
+background-color: #f8fafc;
+border-bottom: 1px solid #cbd5e1;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+.hint-text {
+font-size: 12.5px;
+color: #475569;
+}
+.hint-text strong {
+color: #0f172a;
+}
+.summary-badge {
+display: inline-flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 6px;
+padding: 6px 12px;
+background-color: #eff6ff;
+border: 1.5px solid #93c5fd;
+border-radius: 8px;
+font-size: 15.5px;
+font-weight: 700;
+color: #0f172a;
+}
+.summary-workers {
+color: #1d4ed8;
+font-size: 16px;
+}
+.summary-divider {
+color: #94a3b8;
+margin: 0 2px;
+}
+.summary-total {
+color: #dc2626;
+font-size: 16px;
+}
+.table-wrapper {
+width: 100%;
+overflow-x: auto;
+overflow-y: auto;
+max-height: 75vh;
+position: relative;
+background-color: #ffffff;
+-webkit-overflow-scrolling: touch;
+}
+.table-wrapper::-webkit-scrollbar {
+height: 8px;
+width: 8px;
+}
+.table-wrapper::-webkit-scrollbar-track {
+background: #f1f5f9;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+background: #94a3b8;
+border-radius: 4px;
+}
+table.att-table {
+table-layout: fixed;
+border-collapse: separate;
+border-spacing: 0;
+width: max-content;
+user-select: none;
+-webkit-tap-highlight-color: transparent;
+}
+table.att-table th,
+table.att-table td {
+box-sizing: border-box;
+vertical-align: middle;
+}
+.col-sticky-1 {
+position: sticky;
+left: 0px;
+width: 44px;
+min-width: 44px;
+max-width: 44px;
+background-color: #ffffff;
+background-clip: border-box;
+box-shadow: -1px 0 0 #ffffff;
+border-right: 1px solid #cbd5e1;
+border-bottom: 1px solid #cbd5e1;
+z-index: 10;
+text-align: center;
+}
+.col-sticky-2 {
+position: sticky;
+left: 44px;
+width: 145px;
+min-width: 145px;
+max-width: 145px;
+background-color: #ffffff;
+background-clip: border-box;
+box-shadow: -1px 0 0 #cbd5e1;
+border-right: 1px solid #cbd5e1;
+border-bottom: 1px solid #cbd5e1;
+z-index: 10;
+}
+.col-sticky-3 {
+position: sticky;
+left: 189px;
+width: 52px;
+min-width: 52px;
+max-width: 52px;
+background-color: #ffffff;
+background-clip: border-box;
+box-shadow: -1px 0 0 #cbd5e1;
+border-right: 2px solid #7c3aed;
+border-bottom: 1px solid #cbd5e1;
+z-index: 10;
+text-align: center;
+}
+thead th.col-sticky-1 {
+position: sticky;
+top: 0px;
+z-index: 30;
+background-color: #ffffff;
+box-shadow: -1px 0 0 #ffffff, 0 -1px 0 #ffffff;
+font-size: 16px;
+font-weight: 700;
+color: #0f172a;
+height: 68px;
+}
+thead th.col-sticky-2,
+thead th.col-sticky-3 {
+position: sticky;
+top: 0px;
+z-index: 30;
+background-color: #ffffff;
+box-shadow: -1px 0 0 #cbd5e1, 0 -1px 0 #ffffff;
+font-size: 16px;
+font-weight: 700;
+color: #0f172a;
+height: 68px;
+}
+thead tr.row-days th.day-header {
+position: sticky;
+top: 0px;
+z-index: 20;
+width: 44px;
+min-width: 44px;
+max-width: 44px;
+height: 34px;
+font-size: 14px;
+font-weight: 700;
+text-align: center;
+background-color: #9bc2e6;
+box-shadow: 0 -1px 0 #9bc2e6;
+color: #0f172a;
+border-right: 1px solid #cbd5e1;
+border-bottom: 1px solid #cbd5e1;
+}
+thead tr.row-weekdays th.weekday-header {
+position: sticky;
+top: 34px;
+z-index: 20;
+width: 44px;
+min-width: 44px;
+max-width: 44px;
+height: 34px;
+font-size: 13.5px;
+font-weight: 700;
+text-align: center;
+background-color: #ddebf7;
+box-shadow: 0 -1px 0 #cbd5e1;
+color: #0f172a;
+border-right: 1px solid #cbd5e1;
+border-bottom: 1px solid #cbd5e1;
+}
+thead tr.row-days th.day-header.is-sunday {
+background-color: #0f172a;
+box-shadow: 0 -1px 0 #0f172a;
+color: #facc15;
+border-right: 1px solid #334155;
+border-bottom: 1px solid #334155;
+}
+thead tr.row-weekdays th.weekday-header.is-sunday {
+background-color: #0f172a;
+box-shadow: 0 -1px 0 #334155;
+color: #facc15;
+border-right: 1px solid #334155;
+border-bottom: 1px solid #334155;
+}
+tbody tr td {
+height: 40px;
+font-size: 15px;
+}
+tbody tr:hover td.col-sticky-1,
+tbody tr:hover td.col-sticky-2,
+tbody tr:hover td.col-sticky-3 {
+background-color: #f8fafc;
+}
+td.stt-cell {
+color: #1e293b;
+font-weight: 500;
+}
+td.name-cell {
+padding: 0 8px 0 10px;
+}
+.name-flex {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 4px;
+width: 100%;
+}
+.worker-name-text {
+color: #1d4ed8;
+font-weight: 500;
+font-size: 15px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+cursor: pointer;
+flex: 1;
+}
+.worker-name-text:hover {
+text-decoration: underline;
+}
+.btn-del-worker {
+width: 22px;
+height: 22px;
+border: none;
+background: transparent;
+color: #94a3b8;
+font-size: 18px;
+line-height: 1;
+font-weight: 700;
+border-radius: 4px;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+.btn-del-worker:hover {
+color: #dc2626;
+background-color: #fee2e2;
+}
+td.nc-cell {
+color: #dc2626;
+font-weight: 700;
+font-size: 15.5px;
+}
+td.day-cell {
+width: 44px;
+min-width: 44px;
+max-width: 44px;
+text-align: center;
+font-weight: 600;
+font-size: 15px;
+background-color: #ffffff;
+color: #0f172a;
+border-right: 1px solid #cbd5e1;
+border-bottom: 1px solid #cbd5e1;
+cursor: pointer;
+}
+td.day-cell:hover {
+background-color: #eff6ff;
+}
+td.day-cell.is-sunday {
+background-color: #0f172a;
+color: #facc15;
+border-right: 1px solid #334155;
+border-bottom: 1px solid #334155;
+}
+td.day-cell.is-sunday:hover {
+background-color: #1e293b;
+}
+thead tr.row-days th.day-header.is-today,
+thead tr.row-weekdays th.weekday-header.is-today {
+background-color: #0ca05bab;
+box-shadow: 0 -1px 0 #0ca05bab;
+color: #ffffff;
+border-right: 1px solid #0ca05bab;
+border-bottom: 1px solid #0ca05bab;
+}
+td.day-cell.is-today {
+background-color: #0ca15b57;
+color: #0f172a;
+border-right: 1px solid #0ca05a57;
+border-bottom: 1px solid #0ca05a57;
+}
+td.day-cell.is-today:hover {
+background-color: #0ca05a57;
+}
+.empty-row td {
+padding: 32px 16px;
+text-align: center;
+color: #64748b;
+font-size: 14.5px;
+background-color: #ffffff;
+}
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background-color: rgba(15, 23, 42, 0.5);
+z-index: 100;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+}
+.modal-backdrop.active {
+display: flex;
+}
+.modal-box {
+background-color: #ffffff;
+border-radius: 12px;
+border: 1px solid #cbd5e1;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+width: 100%;
+max-width: 360px;
+padding: 18px;
+}
+.modal-title {
+font-size: 16px;
+font-weight: 700;
+color: #0f172a;
+margin-bottom: 8px;
+}
+.modal-msg {
+font-size: 14px;
+color: #475569;
+margin-bottom: 14px;
+}
+.modal-input {
+width: 100%;
+height: 40px;
+padding: 0 12px;
+font-size: 15px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+margin-bottom: 14px;
+outline: none;
+}
+.modal-input:focus {
+border-color: #2563eb;
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.modal-actions {
+display: flex;
+justify-content: flex-end;
+gap: 8px;
+}
+.btn-modal-cancel {
+background-color: #f1f5f9;
+color: #334155;
+}
+.btn-modal-confirm {
+background-color: #2563eb;
+color: #ffffff;
+}
+.btn-modal-danger {
+background-color: #dc2626;
+color: #ffffff;
+}
+.toast {
+position: fixed;
+bottom: 18px;
+right: 18px;
+background-color: #1e293b;
+color: #ffffff;
+padding: 9px 14px;
+border-radius: 8px;
+font-size: 13.5px;
+font-weight: 500;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s;
+z-index: 120;
+}
+.toast.show {
+opacity: 1;
+}
+.menu-top-bar {
+margin: -10px -10px 12px -10px;
+padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px 16px 14px;
+background: linear-gradient(135deg, #0d2440 0%, #1d5188 45%, #143555 100%);
+border-radius: 0 0 18px 18px;
+box-shadow: 0 6px 18px rgba(13, 36, 64, 0.28);
+position: relative;
+overflow: hidden;
+}
+.menu-top-bar::after {
+content: "";
+position: absolute;
+right: -40px;
+top: -60px;
+width: 180px;
+height: 180px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(96, 165, 250, 0.28), rgba(96, 165, 250, 0) 70%);
+pointer-events: none;
+}
+.header-inner {
+max-width: 1280px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+gap: 12px;
+position: relative;
+z-index: 1;
+}
+.header-text {
+flex: 1;
+min-width: 0;
+text-align: center;
+}
+.app-header-title {
+font-size: 20px;
+font-weight: 800;
+letter-spacing: 0.4px;
+color: #ffffff;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.app-header-sub {
+margin-top: 2px;
+font-size: 13.5px;
+color: #b9cde3;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+transition: opacity 0.2s ease;
+}
+.menu-toggle-btn {
+width: 34px;
+height: 30px;
+padding: 5px 6px;
+background-color: rgba(255, 255, 255, 0.14);
+border: 1px solid rgba(255, 255, 255, 0.3);
+border-radius: 7px;
+flex-shrink: 0;
+cursor: pointer;
+display: inline-flex;
+flex-direction: column;
+justify-content: space-between;
+align-items: stretch;
+-webkit-tap-highlight-color: transparent;
+transition: background-color 0.15s, transform 0.1s;
+}
+.menu-toggle-btn:active {
+transform: scale(0.95);
+}
+.menu-toggle-btn span {
+display: block;
+height: 2.5px;
+background-color: #ffffff;
+border-radius: 2px;
+}
+.side-menu-backdrop {
+position: fixed;
+inset: 0;
+background-color: rgba(15, 23, 42, 0.35);
+z-index: 199;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.28s ease;
+}
+.side-menu-backdrop.open {
+opacity: 1;
+pointer-events: auto;
+}
+.side-menu-drawer {
+position: fixed;
+top: 0;
+left: 0;
+bottom: 0;
+width: 210px;
+max-width: 72vw;
+background-color: #ffffff;
+border-right: 1px solid #cbd5e1;
+box-shadow: 4px 0 18px rgba(15, 23, 42, 0.14);
+z-index: 200;
+padding: 16px 10px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+transform: translateX(-100%);
+transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+will-change: transform;
+}
+.side-menu-drawer.open {
+transform: translateX(0);
+}
+.side-menu-item {
+width: 100%;
+text-align: left;
+padding: 11px 14px;
+font-size: 15px;
+font-weight: 600;
+color: #1e293b;
+background-color: transparent;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+transition: background-color 0.15s, color 0.15s;
+-webkit-tap-highlight-color: transparent;
+}
+.side-menu-item:hover {
+background-color: #f1f5f9;
+}
+.side-menu-item.active {
+background-color: #eff6ff;
+color: #2563eb;
+}
+.side-menu-divider {
+height: 1px;
+background-color: #e2e8f0;
+margin: 10px 4px 6px;
+}
+.side-menu-action {
+width: 100%;
+display: flex;
+align-items: center;
+gap: 10px;
+text-align: left;
+padding: 10px;
+font-size: 15px;
+font-weight: 700;
+color: #0f172a;
+border: 1px solid transparent;
+border-radius: 12px;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+}
+.side-menu-action:active {
+transform: scale(0.98);
+}
+.side-menu-action .sma-icon {
+flex: 0 0 auto;
+width: 36px;
+height: 36px;
+border-radius: 9px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+color: #ffffff;
+}
+.side-menu-action .sma-icon svg {
+width: 20px;
+height: 20px;
+}
+.side-menu-action.sma-import {
+background-color: #f0f9ff;
+border-color: #bae6fd;
+}
+.side-menu-action.sma-import .sma-icon {
+background-color: #0284c7;
+}
+.side-menu-action.sma-export {
+background-color: #fffbeb;
+border-color: #fde68a;
+}
+.side-menu-action.sma-export .sma-icon {
+background-color: #d97706;
+}
+.side-menu-file {
+display: none;
+margin: 2px 14px 0;
+font-size: 12.5px;
+line-height: 1.35;
+color: #047857;
+word-break: break-all;
+}
+.side-menu-file.show {
+display: block;
+}
+.io-dialog-backdrop {
+position: fixed;
+inset: 0;
+z-index: 400;
+background-color: rgba(15, 23, 42, 0.5);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.io-dialog {
+width: 100%;
+max-width: 340px;
+background-color: #ffffff;
+border-radius: 12px;
+padding: 18px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.io-dialog p {
+font-size: 14.5px;
+color: #0f172a;
+margin-bottom: 14px;
+word-break: break-word;
+}
+.io-dialog-actions {
+display: flex;
+justify-content: flex-end;
+gap: 8px;
+}
+.page-view {
+transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+.page-view.page-hidden {
+display: none;
+}
+.page-view.page-enter {
+animation: pageSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pageSlideIn {
+from {
+opacity: 0;
+transform: translateX(18px);
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+.pages-viewport {
+position: relative;
+touch-action: pan-y;
+}
+.pages-viewport.is-sliding {
+overflow: hidden;
+}
+.pages-viewport.is-sliding .page-view {
+will-change: transform;
+}
+.tien-cong-empty {
+min-height: 0;
+}
+.tc-toolbar {
+padding: 10px;
+background-color: #ffffff;
+border-bottom: 1px solid #e2e8f0;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+}
+.tc-input {
+height: 36px;
+padding: 0 10px;
+font-size: 14px;
+color: #0f172a;
+background-color: #ffffff;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+outline: none;
+}
+.tc-input:focus {
+border-color: #2563eb;
+box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+.tc-filter-id {
+width: 105px;
+}
+.tc-rate-input {
+width: 155px;
+color:#008619;
+font-weight: 700;
+}
+.tc-pdf-btn {
+height: 36px;
+margin-left: auto;
+padding: 0 14px;
+font-size: 14px;
+background-color: #fff1f2;
+color: #be123c;
+border-color: #fda4af;
+}
+.tc-pdf-btn:hover {
+background-color: #ffe4e6;
+}
+.tc-search {
+flex: 1 1 160px;
+min-width: 130px;
+}
+.tc-table-wrap {
+width: 100%;
+overflow-x: auto;
+overflow-y: auto;
+max-height: 75vh;
+-webkit-overflow-scrolling: touch;
+}
+table.tc-table {
+width: 100%;
+min-width: 570px;
+table-layout: fixed;
+border-collapse: collapse;
+}
+table.tc-table th,
+table.tc-table td {
+padding: 7px 8px;
+border-bottom: 1px solid #cbd5e1;
+border-right: 1px solid #cbd5e1;
+text-align: center;
+font-size: 14px;
+font-weight: 600;
+vertical-align: middle;
+}
+table.tc-table th:nth-child(1),
+table.tc-table td:nth-child(1) {
+width: 42px;
+}
+table.tc-table th:nth-child(2),
+table.tc-table td:nth-child(2) {
+width: 44px;
+}
+table.tc-table th:nth-child(3),
+table.tc-table td:nth-child(3) {
+width: 125px;
+text-align: left;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+table.tc-table th:nth-child(4),
+table.tc-table td:nth-child(4) {
+width: 44px;
+}
+table.tc-table th:nth-child(5),
+table.tc-table td:nth-child(5),
+table.tc-table th:nth-child(6),
+table.tc-table td:nth-child(6),
+table.tc-table th:nth-child(7),
+table.tc-table td:nth-child(7) {
+width: 105px;
+}
+table.tc-table th:last-child,
+table.tc-table td:last-child {
+border-right: none;
+}
+table.tc-table thead th {
+position: sticky;
+top: 0;
+background-color: #4472c4;
+color: #ffffff;
+font-weight: 700;
+z-index: 5;
+}
+.tc-id-plain {
+display: inline-block;
+min-width: 28px;
+min-height: 22px;
+padding: 1px 2px;
+border-radius: 4px;
+cursor: text;
+color: #0f172a;
+}
+.tc-id-plain:focus {
+outline: 1px solid #2563eb;
+background-color: #eff6ff;
+}
+.tc-tam-ung-plain {
+width: 100%;
+max-width: 96px;
+height: 24px;
+padding: 0 4px;
+border: none;
+background: transparent;
+text-align: center;
+font-family: inherit;
+font-size: 14px;
+font-weight: 600;
+color: #1d4ed8;
+outline: none;
+}
+.tc-tam-ung-plain:focus {
+background-color: #eff6ff;
+border-radius: 4px;
+}
+.tc-nc-val {
+font-weight: 700;
+color: #1d4ed8;
+}
+.tc-tien-cong-val {
+font-weight: 700;
+color: #1d4ed8;
+}
+.tc-thuc-lanh {
+font-weight: 700;
+color: #008619;
+}
+table.tc-table tfoot td {
+position: sticky;
+bottom: 0;
+background-color: #d9e1f2;
+color: #0f172a;
+font-weight: 700;
+text-align: center;
+border-top: 2px solid #94a3b8;
+z-index: 5;
+}
+</style>
 </head>
 <body>
-    <div class="tabs">
-        <button class="tab-btn active" data-tab="tab-cc">Chấm Công</button>
-        <button class="tab-btn" data-tab="tab-tc">Tiền Công</button>
-    </div>
-
-    <div id="tab-cc" class="tab-panel active">
-        <div class="header">
-            <div class="summary">Nhân công: <span>11</span> | Tổng công tháng: <span class="total">49</span></div>
-        </div>
-        <div class="table-wrap">
-            <table id="t">
-                <thead>
-                    <tr class="d">
-                        <th rowspan="2" class="sticky col-stt">STT</th>
-                        <th rowspan="2" class="sticky col-ten">Tên</th>
-                        <th rowspan="2" class="sticky col-nc">NC</th>
-                        <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th class="cn">6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th class="cn">13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th class="cn">20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th class="cn">27</th><th>28</th><th>29</th><th>30</th><th>31</th>
-                    </tr>
-                    <tr class="w">
-                        <th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th class="cn">CN</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th class="cn">CN</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th class="cn">CN</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th class="cn">CN</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="sticky col-stt">1</td><td class="sticky col-ten">Aduôn Aruăt</td><td class="sticky col-nc">6</td>
-                        <td></td><td></td><td></td><td class="val">1</td><td class="val">1</td><td class="cn val-cn">1</td><td class="val">1</td><td></td><td class="val">1</td><td class="val">1</td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">2</td><td class="sticky col-ten">Aê Aroăt</td><td class="sticky col-nc">6</td>
-                        <td></td><td></td><td></td><td class="val">1</td><td class="val">1</td><td class="cn val-cn">1</td><td class="val">1</td><td></td><td class="val">1</td><td class="val">1</td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">3</td><td class="sticky col-ten">Puk</td><td class="sticky col-nc">7</td>
-                        <td></td><td></td><td></td><td class="val">1</td><td class="val">1</td><td class="cn val-cn">1</td><td class="val">1</td><td class="val">1</td><td class="val">1</td><td class="val">1</td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">4</td><td class="sticky col-ten">Mĩ Phước</td><td class="sticky col-nc">5</td>
-                        <td></td><td></td><td></td><td class="val">1</td><td class="val">1</td><td class="cn val-cn">1</td><td class="val">1</td><td class="val">1</td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">5</td><td class="sticky col-ten">Pô</td><td class="sticky col-nc">7</td>
-                        <td></td><td></td><td></td><td class="val">1</td><td class="val">1</td><td class="cn val-cn">1</td><td class="val">1</td><td class="val">1</td><td class="val">1</td><td class="val">1</td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">6</td><td class="sticky col-ten">Mĩ Ut</td><td class="sticky col-nc">5</td>
-                        <td></td><td></td><td></td><td></td><td></td><td class="cn val-cn">1</td><td class="val">1</td><td class="val">1</td><td class="val">1</td><td class="val">1</td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">7</td><td class="sticky col-ten">Ma Ut</td><td class="sticky col-nc">3</td>
-                        <td></td><td></td><td></td><td></td><td></td><td class="cn val-cn">1</td><td></td><td></td><td class="val">1</td><td class="val">1</td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">8</td><td class="sticky col-ten">Aê Kpung</td><td class="sticky col-nc">3</td>
-                        <td></td><td></td><td></td><td></td><td></td><td class="cn val-cn">1</td><td class="val">1</td><td class="val">1</td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">9</td><td class="sticky col-ten">Ma Za</td><td class="sticky col-nc">2</td>
-                        <td></td><td></td><td></td><td></td><td></td><td class="cn val-cn">1</td><td class="val">1</td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">10</td><td class="sticky col-ten">Mĩ Run</td><td class="sticky col-nc">4</td>
-                        <td></td><td></td><td></td><td></td><td></td><td class="cn val-cn">1</td><td class="val">1</td><td class="val">1</td><td class="val">1</td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                    <tr>
-                        <td class="sticky col-stt">11</td><td class="sticky col-ten">Ma Run</td><td class="sticky col-nc">1</td>
-                        <td></td><td></td><td></td><td></td><td></td><td class="cn val-cn">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cn"></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div id="tab-tc" class="tab-panel">
-        <div class="wage-tools">
-            <input id="wage-id" type="search" placeholder="Lọc ID..." aria-label="Lọc theo ID">
-            <input id="wage-search" type="search" placeholder="Tìm kiếm..." aria-label="Tìm kiếm">
-        </div>
-        <div class="wage-wrap">
-            <table id="t-wage">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>STT</th>
-                        <th class="col-wage-ten">Tên</th>
-                        <th>NC</th>
-                        <th class="col-wage-money">Tiền Công</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>11</td><td>1</td><td class="col-wage-ten">Aduôn Aruăt</td><td class="col-wage-nc">6</td><td class="col-wage-money">2,100,000</td></tr>
-                    <tr><td>11</td><td>2</td><td class="col-wage-ten">Aê Aroăt</td><td class="col-wage-nc">6</td><td class="col-wage-money">2,100,000</td></tr>
-                    <tr><td></td><td>3</td><td class="col-wage-ten">Puk</td><td class="col-wage-nc">7</td><td class="col-wage-money">2,450,000</td></tr>
-                    <tr><td>1</td><td>4</td><td class="col-wage-ten">Mĩ Phước</td><td class="col-wage-nc">5</td><td class="col-wage-money">1,750,000</td></tr>
-                    <tr><td></td><td>5</td><td class="col-wage-ten">Pô</td><td class="col-wage-nc">7</td><td class="col-wage-money">2,450,000</td></tr>
-                    <tr><td>12</td><td>6</td><td class="col-wage-ten">Mĩ Ut</td><td class="col-wage-nc">5</td><td class="col-wage-money">1,750,000</td></tr>
-                    <tr><td>12</td><td>7</td><td class="col-wage-ten">Ma Ut</td><td class="col-wage-nc">3</td><td class="col-wage-money">1,050,000</td></tr>
-                    <tr><td>1</td><td>8</td><td class="col-wage-ten">Aê Kpung</td><td class="col-wage-nc">3</td><td class="col-wage-money">1,050,000</td></tr>
-                    <tr><td>1</td><td>9</td><td class="col-wage-ten">Ma Za</td><td class="col-wage-nc">2</td><td class="col-wage-money">700,000</td></tr>
-                    <tr><td></td><td>10</td><td class="col-wage-ten">Mĩ Run</td><td class="col-wage-nc">4</td><td class="col-wage-money">1,400,000</td></tr>
-                    <tr><td></td><td>11</td><td class="col-wage-ten">Ma Run</td><td class="col-wage-nc">1</td><td class="col-wage-money">350,000</td></tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="3">TỔNG</td>
-                        <td>49</td>
-                        <td class="col-wage-money">17,150,000</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-    </div>
-
-    <script>
-        const t = document.getElementById('t');
-        function sync() {
-            const stt = t.querySelector('tbody .col-stt').getBoundingClientRect().width;
-            const ten = t.querySelector('tbody .col-ten').getBoundingClientRect().width;
-            t.style.setProperty('--stt-w', stt + 'px');
-            t.style.setProperty('--ten-w', ten + 'px');
-        }
-        sync();
-        addEventListener('resize', sync);
-
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-                btn.classList.add('active');
-                document.getElementById(btn.dataset.tab).classList.add('active');
-                if (btn.dataset.tab === 'tab-cc') sync();
-            });
-        });
-        (function () {
-            const idInp = document.getElementById('wage-id');
-            const inp = document.getElementById('wage-search');
-            const foot = document.querySelectorAll('#t-wage tfoot td');
-            const footNc = foot[1], footMoney = foot[2];
-            const norm = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
-            const num = x => parseInt(x.textContent.replace(/[^0-9]/g, ''), 10) || 0;
-
-            function apply() {
-                const idv = idInp.value.trim(), q = norm(inp.value);
-                let sumNc = 0, sumMoney = 0;
-                const rows = document.querySelectorAll('#t-wage tbody tr');
-                rows.forEach(r => {
-                    const id = r.cells[0].textContent.trim();
-                    const show = (idv === '' || norm(id).includes(norm(idv))) && [...r.cells].some(c => { const t = norm(c.textContent); return t.includes(q) || t.replace(/,/g, '').includes(q.replace(/,/g, '')); });
-                    r.style.display = show ? '' : 'none';
-                    if (show) { sumNc += num(r.cells[3]); sumMoney += num(r.cells[4]); }
-                });
-                footNc.textContent = sumNc;
-                footMoney.textContent = sumMoney.toLocaleString('en-US');
-            }
-            idInp.addEventListener('input', apply);
-            inp.addEventListener('input', apply);
-            apply();
-        })();
-        (function () {
-            const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-            const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-            const fmt = n => String(+n.toFixed(2));
-
-            function render(d) {
-                const b = d.bcc, y = b.currentYear, m = b.currentMonth;
-                const days = new Date(y, m, 0).getDate();
-                const rec = (b.records && b.records[y + '-' + m]) || {};
-                const rate = parseInt(d.tienCong && d.tienCong.rate, 10) || 0;
-                const cust = (d.tienCong && d.tienCong.workers) || {};
-
-                const trD = document.querySelector('#t thead tr.d');
-                const trW = document.querySelector('#t thead tr.w');
-                trD.querySelectorAll('th:not(.sticky)').forEach(x => x.remove());
-                trW.innerHTML = '';
-                for (let day = 1; day <= days; day++) {
-                    const wd = new Date(y, m - 1, day).getDay();
-                    const cls = wd === 0 ? ' class="cn"' : '';
-                    trD.insertAdjacentHTML('beforeend', '<th' + cls + '>' + day + '</th>');
-                    trW.insertAdjacentHTML('beforeend', '<th' + cls + '>' + WD[wd] + '</th>');
-                }
-
-                let body = '', wage = '', total = 0;
-                b.workers.forEach((w, i) => {
-                    const r = rec[w.id] || {};
-                    let nc = 0, cells = '';
-                    for (let day = 1; day <= days; day++) {
-                        const v = r[day];
-                        const has = v !== undefined && v !== null && v !== '';
-                        const sun = new Date(y, m - 1, day).getDay() === 0;
-                        if (has) nc += Number(v) || 0;
-                        cells += '<td' + (sun ? ' class="cn' + (has ? ' val-cn' : '') + '"' : (has ? ' class="val"' : '')) + '>' + (has ? fmt(Number(v)) : '') + '</td>';
-                    }
-                    total += nc;
-                    body += '<tr><td class="sticky col-stt">' + (i + 1) + '</td><td class="sticky col-ten">' + esc(w.name) + '</td><td class="sticky col-nc">' + fmt(nc) + '</td>' + cells + '</tr>';
-                    const cid = (cust[w.id] && cust[w.id].customId) || '';
-                    wage += '<tr><td>' + esc(cid) + '</td><td>' + (i + 1) + '</td><td class="col-wage-ten">' + esc(w.name) + '</td><td class="col-wage-nc">' + fmt(nc) + '</td><td class="col-wage-money">' + Math.round(nc * rate).toLocaleString('en-US') + '</td></tr>';
-                });
-                document.querySelector('#t tbody').innerHTML = body;
-                document.querySelector('#t-wage tbody').innerHTML = wage;
-
-                const sp = document.querySelectorAll('.summary span');
-                sp[0].textContent = b.workers.length;
-                sp[1].textContent = fmt(total);
-
-                sync();
-                document.getElementById('wage-id').dispatchEvent(new Event('input'));
-            }
-
-            fetch('data.json', { cache: 'no-store' })
-                .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-                .then(render)
-                .catch(() => { /* không đọc được data.json: giữ nguyên số liệu có sẵn trong trang */ });
-        })();
-    </script>
+<header class="menu-top-bar">
+<div class="header-inner">
+<button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Mở menu">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<div class="header-text">
+<div class="app-header-title">YΛKΞN - BẢNG CHẤM CÔNG</div>
+<div class="app-header-sub" id="appHeaderSub">Quản lý ngày công nhân viên</div>
+</div>
+</div>
+</header>
+<div id="sideMenuBackdrop" class="side-menu-backdrop"></div>
+<nav id="sideMenuDrawer" class="side-menu-drawer" aria-label="Menu chính">
+<button type="button" class="side-menu-item active" data-page="bcc">BCC</button>
+<button type="button" class="side-menu-item" data-page="tien-cong">Tiền Công</button>
+<div class="side-menu-divider"></div>
+<button type="button" class="side-menu-action sma-import" id="jsonImportBtn">
+<span class="sma-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 8.5l5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>
+<span>Nhập File</span>
+</button>
+<div class="side-menu-file" id="jsonImportName"></div>
+<button type="button" class="side-menu-action sma-export" id="jsonExportBtn">
+<span class="sma-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>
+<span>Sao lưu JSON</span>
+</button>
+<input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none">
+</nav>
+<div id="pagesViewport" class="pages-viewport">
+<div id="bccPage" class="app-container page-view">
+<div class="toolbar">
+<form id="addWorkerForm" class="add-form">
+<input
+type="text"
+id="workerNameInput"
+class="input-name"
+placeholder="Nhập tên nhân công..."
+autocomplete="off"
+required
+>
+<button type="submit" class="btn btn-primary">+ Thêm</button>
+</form>
+<div class="controls-right">
+<div class="mp" id="mp">
+<button type="button" class="mp-arrow" id="mpPrev" aria-label="Tháng trước">&#8249;</button>
+<button type="button" class="mp-label" id="mpLabel" aria-label="Chọn tháng và năm"></button>
+<button type="button" class="mp-arrow" id="mpNext" aria-label="Tháng sau">&#8250;</button>
+<div class="mp-pop" id="mpPop" hidden>
+<div class="mp-year">
+<button type="button" class="mp-arrow" id="mpYPrev" aria-label="Năm trước">&#8249;</button>
+<span id="mpYear"></span>
+<button type="button" class="mp-arrow" id="mpYNext" aria-label="Năm sau">&#8250;</button>
+</div>
+<div class="mp-grid" id="mpGrid"></div>
+</div>
+</div>
+<div class="action-buttons">
+<button type="button" id="exportBtn" class="btn btn-excel">Xuất Excel</button>
+<button type="button" id="clearAllWorkersBtn" class="btn btn-danger-outline">Xóa Hết NC</button>
+<button type="button" id="lockBtn" class="btn btn-lock" title="Mở khóa để nhập liệu">🔒 Mở</button>
+</div>
+</div>
+</div>
+<div class="sub-bar">
+<div class="hint-text">
+💡 Chạm vào ô ngày để chấm công: <strong>Trống → 1 → 0.5 → Trống</strong> (Nhấn giữ hoặc double-click để nhập số lẻ)
+</div>
+<div class="summary-badge" id="totalSummary">
+Nhân công: <span class="summary-workers" id="workerCountVal">9</span>
+<span class="summary-divider">|</span>
+Tổng công tháng: <span class="summary-total" id="totalMonthNCVal">19</span>
+</div>
+</div>
+<div class="table-wrapper" id="tableWrapper">
+<table class="att-table" id="attendanceTable">
+<colgroup id="tableColGroup">
+<col style="width: 44px;">
+<col style="width: 145px;">
+<col style="width: 52px;">
+</colgroup>
+<thead>
+<tr class="row-days" id="headerDaysRow">
+<th rowspan="2" class="col-sticky-1">STT</th>
+<th rowspan="2" class="col-sticky-2">Tên</th>
+<th rowspan="2" class="col-sticky-3">NC</th>
+</tr>
+<tr class="row-weekdays" id="headerWeekdaysRow"></tr>
+</thead>
+<tbody id="attendanceBody"></tbody>
+</table>
+</div>
+</div>
+<div id="tienCongPage" class="app-container page-view page-hidden tien-cong-empty">
+<div class="tc-toolbar">
+<input type="text" id="tcFilterIdInput" class="tc-input tc-filter-id" placeholder="Lọc theo ID...">
+<input type="text" id="tcRateInput" class="tc-input tc-rate-input" inputmode="numeric" placeholder="Số Tiền/1 Ngày Công...">
+<button type="button" id="tcExportPdfBtn" class="btn tc-pdf-btn">Xuất PDF</button>
+<input type="text" id="tcSearchInput" class="tc-input tc-search" placeholder="Tìm kiếm...">
+</div>
+<div class="tc-table-wrap">
+<table class="tc-table" id="tienCongTable">
+<thead>
+<tr>
+<th>ID</th>
+<th>STT</th>
+<th>Tên</th>
+<th>NC</th>
+<th>Tiền Công</th>
+<th>Tạm Ứng</th>
+<th>Thực Lãnh</th>
+</tr>
+</thead>
+<tbody id="tienCongBody"></tbody>
+<tfoot id="tienCongFoot">
+<tr>
+<td colspan="3" style="color:#dc2626; font-weight:700;">TỔNG</td>
+<td id="tcTotalNc" style="color:#dc2626; text-align:center;">0</td>
+<td id="tcTotalTienCong" style="color:#dc2626; text-align:center;">0</td>
+<td id="tcTotalTamUng" style="color:#dc2626; text-align:center;">0</td>
+<td id="tcTotalThucLanh" style="color:#dc2626; text-align:center;">0</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</div>
+<div id="customModal" class="modal-backdrop">
+<div class="modal-box">
+<div id="modalTitle" class="modal-title">Xác nhận</div>
+<div id="modalMessage" class="modal-msg"></div>
+<input type="text" id="modalInput" class="modal-input" style="display: none;">
+<div class="modal-actions">
+<button type="button" id="modalCancelBtn" class="btn btn-modal-cancel">Hủy</button>
+<button type="button" id="modalConfirmBtn" class="btn btn-modal-confirm">Đồng ý</button>
+</div>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+(function () {
+const STORAGE_KEY = 'bang_cham_cong_v2';
+function createInitialState() {
+const now = new Date();
+return { currentMonth: now.getMonth() + 1, currentYear: now.getFullYear(), workers: [], records: {} };
+}
+let appState = loadState();
+function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw !== null) {
+const parsed = JSON.parse(raw);
+if (parsed && Array.isArray(parsed.workers)) {
+return {
+currentMonth: Number(parsed.currentMonth) || (new Date().getMonth() + 1),
+currentYear: Number(parsed.currentYear) || new Date().getFullYear(),
+workers: parsed.workers,
+records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {}
+};
+}
+}
+} catch (err) {
+console.warn('Không thể đọc localStorage:', err);
+}
+const initial = createInitialState();
+saveState(initial);
+return initial;
+}
+function saveState(stateToSave) {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave || appState));
+} catch (err) {
+console.warn('Không thể lưu localStorage:', err);
+}
+}
+let toastTimer = null;
+function showToast(message) {
+const toastEl = document.getElementById('toast');
+toastEl.textContent = message;
+toastEl.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function () {
+toastEl.classList.remove('show');
+}, 2200);
+}
+function openModal(options) {
+const backdrop = document.getElementById('customModal');
+const titleEl = document.getElementById('modalTitle');
+const msgEl = document.getElementById('modalMessage');
+const inputEl = document.getElementById('modalInput');
+const cancelBtn = document.getElementById('modalCancelBtn');
+const confirmBtn = document.getElementById('modalConfirmBtn');
+titleEl.textContent = options.title || 'Xác nhận';
+msgEl.textContent = options.message || '';
+confirmBtn.textContent = options.confirmText || 'Đồng ý';
+confirmBtn.className = options.isDanger ? 'btn btn-modal-danger' : 'btn btn-modal-confirm';
+if (options.showInput) {
+inputEl.style.display = 'block';
+inputEl.type = options.inputType || 'text';
+inputEl.inputMode = options.inputMode || 'text';
+inputEl.value = options.defaultValue !== undefined ? String(options.defaultValue) : '';
+} else {
+inputEl.style.display = 'none';
+inputEl.value = '';
+}
+backdrop.classList.add('active');
+if (options.showInput) {
+setTimeout(function () {
+inputEl.focus();
+inputEl.select();
+}, 50);
+}
+function cleanup() {
+backdrop.classList.remove('active');
+cancelBtn.onclick = null;
+confirmBtn.onclick = null;
+inputEl.onkeydown = null;
+}
+cancelBtn.onclick = function () {
+cleanup();
+};
+confirmBtn.onclick = function () {
+const val = inputEl.value;
+cleanup();
+if (typeof options.onConfirm === 'function') {
+options.onConfirm(val);
+}
+};
+inputEl.onkeydown = function (e) {
+if (e.key === 'Enter') {
+e.preventDefault();
+confirmBtn.click();
+} else if (e.key === 'Escape') {
+e.preventDefault();
+cancelBtn.click();
+}
+};
+}
+function getDaysInMonth(year, month) {
+return new Date(year, month, 0).getDate();
+}
+function getVietnameseWeekday(year, month, day) {
+const date = new Date(year, month - 1, day);
+const dow = date.getDay(); // 0 = CN, 1 = T2..6 = T7
+if (dow === 0) {
+return { label: 'CN', isSunday: true };
+}
+return { label: 'T' + (dow + 1), isSunday: false };
+}
+function getMonthKey() {
+return appState.currentYear + '-' + appState.currentMonth;
+}
+function calcWorkerNC(workerId) {
+const monthKey = getMonthKey();
+const monthRecords = appState.records[monthKey] || {};
+const wRec = monthRecords[workerId] || {};
+let sum = 0;
+for (const dayKey in wRec) {
+if (Object.prototype.hasOwnProperty.call(wRec, dayKey)) {
+const num = parseFloat(wRec[dayKey]);
+if (!isNaN(num)) {
+sum += num;
+}
+}
+}
+return Math.round(sum * 100) / 100;
+}
+function updateSummary() {
+let grandTotal = 0;
+for (let i = 0; i < appState.workers.length; i++) {
+grandTotal += calcWorkerNC(appState.workers[i].id);
+}
+grandTotal = Math.round(grandTotal * 100) / 100;
+document.getElementById('workerCountVal').textContent = appState.workers.length;
+document.getElementById('totalMonthNCVal').textContent = grandTotal;
+}
+function setAttendanceValue(workerId, day, newValue, tdDay, tdNc) {
+const monthKey = getMonthKey();
+if (!appState.records[monthKey]) {
+appState.records[monthKey] = {};
+}
+if (!appState.records[monthKey][workerId]) {
+appState.records[monthKey][workerId] = {};
+}
+const dayStr = String(day);
+if (newValue === '' || newValue === null || newValue === undefined || Number(newValue) === 0) {
+delete appState.records[monthKey][workerId][dayStr];
+tdDay.textContent = '';
+} else {
+const cleanNum = Math.round(Number(newValue) * 100) / 100;
+appState.records[monthKey][workerId][dayStr] = cleanNum;
+tdDay.textContent = cleanNum;
+}
+const workerTotal = calcWorkerNC(workerId);
+tdNc.textContent = workerTotal > 0 ? workerTotal : '0';
+saveState();
+updateSummary();
+if (typeof window.renderTienCongTable === 'function') {
+window.renderTienCongTable();
+}
+}
+function cycleAttendance(workerId, day, tdDay, tdNc) {
+if (window.tableLocked) return;
+const monthKey = getMonthKey();
+const currentVal =
+appState.records[monthKey] &&
+appState.records[monthKey][workerId] &&
+appState.records[monthKey][workerId][String(day)];
+let nextVal = '';
+if (currentVal === undefined || currentVal === '') {
+nextVal = 1;
+} else if (Number(currentVal) === 1) {
+nextVal = 0.5;
+} else {
+nextVal = '';
+}
+setAttendanceValue(workerId, day, nextVal, tdDay, tdNc);
+}
+function promptCustomAttendance(worker, day, tdDay, tdNc) {
+if (window.tableLocked) return;
+const monthKey = getMonthKey();
+const currentVal =
+(appState.records[monthKey] &&
+appState.records[monthKey][worker.id] &&
+appState.records[monthKey][worker.id][String(day)]) ||
+'';
+openModal({
+title: 'Nhập công ngày ' + day + '/' + appState.currentMonth,
+message: 'Nhân công: ' + worker.name + ' (Nhập số công, ví dụ: 1, 0.5, 1.5, hoặc để trống để xóa):',
+showInput: true,
+inputType: 'number',
+inputMode: 'decimal',
+defaultValue: currentVal,
+confirmText: 'Lưu công',
+onConfirm: function (rawInput) {
+const trimmed = rawInput.trim().replace(',', '.');
+if (trimmed === '') {
+setAttendanceValue(worker.id, day, '', tdDay, tdNc);
+return;
+}
+const parsed = parseFloat(trimmed);
+if (isNaN(parsed) || parsed < 0 || parsed > 24) {
+showToast('Số công không hợp lệ');
+return;
+}
+setAttendanceValue(worker.id, day, parsed, tdDay, tdNc);
+}
+});
+}
+function editWorkerName(worker) {
+if (window.tableLocked) return;
+openModal({
+title: 'Sửa tên nhân công',
+message: 'Nhập tên mới cho nhân công:',
+showInput: true,
+defaultValue: worker.name,
+confirmText: 'Cập nhật',
+onConfirm: function (newName) {
+const clean = newName.trim();
+if (!clean) return;
+worker.name = clean;
+saveState();
+renderTable();
+showToast('Đã cập nhật tên');
+}
+});
+}
+function deleteSingleWorker(worker) {
+if (window.tableLocked) return;
+openModal({
+title: 'Xóa nhân công',
+message: 'Bạn có chắc muốn xóa "' + worker.name + '" khỏi danh sách?',
+isDanger: true,
+confirmText: 'Xóa',
+onConfirm: function () {
+appState.workers = appState.workers.filter(function (w) {
+return w.id !== worker.id;
+});
+for (const mKey in appState.records) {
+if (Object.prototype.hasOwnProperty.call(appState.records, mKey)) {
+delete appState.records[mKey][worker.id];
+}
+}
+saveState();
+renderTable();
+showToast('Đã xóa ' + worker.name);
+}
+});
+}
+function renderTable() {
+const year = appState.currentYear;
+const month = appState.currentMonth;
+const daysInMonth = getDaysInMonth(year, month);
+const monthKey = getMonthKey();
+if (!appState.records[monthKey]) {
+appState.records[monthKey] = {};
+}
+const mpl = document.getElementById('mpLabel');
+mpl.textContent = 'Tháng ' + month + '/' + year + ' \u25BE';
+mpl.dataset.m = month;
+mpl.dataset.y = year;
+const colGroup = document.getElementById('tableColGroup');
+const headerDaysRow = document.getElementById('headerDaysRow');
+const headerWeekdaysRow = document.getElementById('headerWeekdaysRow');
+const tbody = document.getElementById('attendanceBody');
+colGroup.innerHTML =
+'<col style="width: 44px;">' +
+'<col style="width: 145px;">' +
+'<col style="width: 52px;">';
+while (headerDaysRow.children.length > 3) {
+headerDaysRow.removeChild(headerDaysRow.lastChild);
+}
+headerWeekdaysRow.innerHTML = '';
+const daysList = [];
+const todayNow = new Date();
+for (let d = 1; d <= daysInMonth; d++) {
+const wd = getVietnameseWeekday(year, month, d);
+const isToday = year === todayNow.getFullYear() && month === todayNow.getMonth() + 1 && d === todayNow.getDate();
+daysList.push({ day: d, label: wd.label, isSunday: wd.isSunday, isToday: isToday });
+const col = document.createElement('col');
+col.style.width = '44px';
+colGroup.appendChild(col);
+const thDay = document.createElement('th');
+thDay.textContent = String(d);
+thDay.className = 'day-header' + (wd.isSunday ? ' is-sunday' : '') + (isToday ? ' is-today' : '');
+headerDaysRow.appendChild(thDay);
+const thWd = document.createElement('th');
+thWd.textContent = wd.label;
+thWd.className = 'weekday-header' + (wd.isSunday ? ' is-sunday' : '') + (isToday ? ' is-today' : '');
+headerWeekdaysRow.appendChild(thWd);
+}
+tbody.innerHTML = '';
+if (appState.workers.length === 0) {
+const emptyTr = document.createElement('tr');
+emptyTr.className = 'empty-row';
+const emptyTd = document.createElement('td');
+emptyTd.colSpan = 3 + daysInMonth;
+emptyTd.textContent = 'Chưa có nhân công nào. Nhập tên vào ô phía trên và bấm "+ Thêm" để bắt đầu.';
+emptyTr.appendChild(emptyTd);
+tbody.appendChild(emptyTr);
+updateSummary();
+if (typeof window.renderTienCongTable === 'function') {
+window.renderTienCongTable();
+}
+return;
+}
+appState.workers.forEach(function (worker, idx) {
+const tr = document.createElement('tr');
+const wRec = appState.records[monthKey][worker.id] || {};
+const totalNC = calcWorkerNC(worker.id);
+const tdStt = document.createElement('td');
+tdStt.className = 'col-sticky-1 stt-cell';
+tdStt.textContent = String(idx + 1);
+tr.appendChild(tdStt);
+const tdName = document.createElement('td');
+tdName.className = 'col-sticky-2 name-cell';
+const nameFlex = document.createElement('div');
+nameFlex.className = 'name-flex';
+const nameSpan = document.createElement('span');
+nameSpan.className = 'worker-name-text';
+nameSpan.textContent = worker.name;
+nameSpan.title = 'Nhấn để sửa tên';
+nameSpan.onclick = function () {
+editWorkerName(worker);
+};
+const delBtn = document.createElement('button');
+delBtn.type = 'button';
+delBtn.className = 'btn-del-worker';
+delBtn.innerHTML = '&times;';
+delBtn.title = 'Xóa ' + worker.name;
+delBtn.onclick = function (e) {
+e.stopPropagation();
+deleteSingleWorker(worker);
+};
+nameFlex.appendChild(nameSpan);
+nameFlex.appendChild(delBtn);
+tdName.appendChild(nameFlex);
+tr.appendChild(tdName);
+const tdNc = document.createElement('td');
+tdNc.className = 'col-sticky-3 nc-cell';
+tdNc.textContent = totalNC > 0 ? String(totalNC) : '0';
+tr.appendChild(tdNc);
+daysList.forEach(function (dInfo) {
+const tdDay = document.createElement('td');
+tdDay.className = 'day-cell' + (dInfo.isSunday ? ' is-sunday' : '') + (dInfo.isToday ? ' is-today' : '');
+const val = wRec[String(dInfo.day)];
+tdDay.textContent = val !== undefined && val !== '' ? String(val) : '';
+let pressTimer = null;
+let isLongPress = false;
+tdDay.addEventListener(
+'touchstart',
+function () {
+isLongPress = false;
+pressTimer = setTimeout(function () {
+isLongPress = true;
+promptCustomAttendance(worker, dInfo.day, tdDay, tdNc);
+}, 500);
+},
+{ passive: true }
+);
+tdDay.addEventListener(
+'touchend',
+function () {
+clearTimeout(pressTimer);
+},
+{ passive: true }
+);
+tdDay.addEventListener(
+'touchmove',
+function () {
+clearTimeout(pressTimer);
+},
+{ passive: true }
+);
+tdDay.onclick = function () {
+if (isLongPress) {
+isLongPress = false;
+return;
+}
+cycleAttendance(worker.id, dInfo.day, tdDay, tdNc);
+};
+tdDay.ondblclick = function (e) {
+e.preventDefault();
+promptCustomAttendance(worker, dInfo.day, tdDay, tdNc);
+};
+tr.appendChild(tdDay);
+});
+tbody.appendChild(tr);
+});
+updateSummary();
+if (typeof window.renderTienCongTable === 'function') {
+window.renderTienCongTable();
+}
+}
+document.getElementById('addWorkerForm').addEventListener('submit', function (e) {
+e.preventDefault();
+const input = document.getElementById('workerNameInput');
+const name = input.value.trim();
+if (!name) return;
+const newWorker = {
+id: 'w_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+name: name
+};
+appState.workers.push(newWorker);
+saveState();
+input.value = '';
+renderTable();
+showToast('Đã thêm: ' + name);
+const wrapper = document.getElementById('tableWrapper');
+wrapper.scrollTop = wrapper.scrollHeight;
+});
+(function () {
+const pop = document.getElementById('mpPop');
+const grid = document.getElementById('mpGrid');
+const yEl = document.getElementById('mpYear');
+let py = appState.currentYear;
+function setMY(m, y) {
+while (m < 1) { m += 12; y--; }
+while (m > 12) { m -= 12; y++; }
+appState.currentMonth = m;
+appState.currentYear = y;
+saveState();
+renderTable();
+}
+function drawPop() {
+yEl.textContent = 'Năm ' + py;
+grid.innerHTML = '';
+for (let m = 1; m <= 12; m++) {
+const b = document.createElement('button');
+b.type = 'button';
+b.textContent = 'Tháng ' + m;
+if (m === appState.currentMonth && py === appState.currentYear) b.className = 'on';
+b.onclick = function () { setMY(m, py); pop.hidden = true; };
+grid.appendChild(b);
+}
+}
+document.getElementById('mpPrev').onclick = function () { setMY(appState.currentMonth - 1, appState.currentYear); };
+document.getElementById('mpNext').onclick = function () { setMY(appState.currentMonth + 1, appState.currentYear); };
+document.getElementById('mpLabel').onclick = function () {
+pop.hidden = !pop.hidden;
+if (!pop.hidden) { py = appState.currentYear; drawPop(); }
+};
+document.getElementById('mpYPrev').onclick = function () { py--; drawPop(); };
+document.getElementById('mpYNext').onclick = function () { py++; drawPop(); };
+document.addEventListener('click', function (e) {
+if (!document.getElementById('mp').contains(e.target)) pop.hidden = true;
+});
+})();
+window.tableLocked = true;
+(function () {
+const lockBtn = document.getElementById('lockBtn');
+const wrapper = document.getElementById('tableWrapper');
+function applyLock() {
+wrapper.classList.toggle('table-locked', window.tableLocked);
+lockBtn.classList.toggle('is-open', !window.tableLocked);
+lockBtn.textContent = window.tableLocked ? '🔒 Mở' : '🔓 Đóng';
+lockBtn.title = window.tableLocked ? 'Mở khóa để nhập liệu' : 'Đóng lại để chỉ xem';
+}
+lockBtn.addEventListener('click', function () {
+window.tableLocked = !window.tableLocked;
+applyLock();
+showToast(window.tableLocked ? 'Đã khóa bảng (chỉ xem)' : 'Đã mở bảng, có thể nhập liệu');
+});
+applyLock();
+})();
+document.getElementById('clearAllWorkersBtn').addEventListener('click', function () {
+openModal({
+title: 'Xóa Hết Nhân Công',
+message: 'Toàn bộ danh sách nhân công và dữ liệu chấm công sẽ bị xóa sạch để bạn nhập lại từ đầu. Bạn có chắc chắn muốn xóa?',
+isDanger: true,
+confirmText: 'Xóa Hết',
+onConfirm: function () {
+appState.workers = [];
+appState.records = {};
+saveState();
+renderTable();
+showToast('Đã xóa sạch danh sách nhân công');
+}
+});
+});
+document.getElementById('exportBtn').addEventListener('click', function () {
+const year = appState.currentYear;
+const month = appState.currentMonth;
+const daysInMonth = getDaysInMonth(year, month);
+const monthKey = getMonthKey();
+const monthRecords = appState.records[monthKey] || {};
+const rows = [];
+const headerRow = ['STT', 'Tên', 'NC'];
+for (let d = 1; d <= daysInMonth; d++) {
+const wd = getVietnameseWeekday(year, month, d);
+headerRow.push(d + ' (' + wd.label + ')');
+}
+rows.push(headerRow);
+appState.workers.forEach(function (worker, idx) {
+const wRec = monthRecords[worker.id] || {};
+const totalNC = calcWorkerNC(worker.id);
+const row = [idx + 1, '"' + worker.name.replace(/"/g, '""') + '"', totalNC];
+for (let d = 1; d <= daysInMonth; d++) {
+const val = wRec[String(d)];
+row.push(val !== undefined ? val : '');
+}
+rows.push(row);
+});
+const csvContent = '\uFEFF' + rows.map(function (r) {
+return r.join(',');
+}).join('\r\n');
+try {
+const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+const url = URL.createObjectURL(blob);
+const link = document.createElement('a');
+link.href = url;
+link.download = 'Bang_Cham_Cong_T' + month + '_' + year + '.csv';
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+setTimeout(function () {
+URL.revokeObjectURL(url);
+}, 1000);
+showToast('Đã xuất file Excel');
+} catch (err) {
+showToast('Trình duyệt không hỗ trợ tải file trực tiếp');
+}
+});
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', renderTable);
+} else {
+renderTable();
+}
+(function () {
+const TC_STORAGE_KEY = 'tien_cong_data_v2';
+let tcStore = { rate: '', workers: {} };
+try {
+const rawTc = localStorage.getItem(TC_STORAGE_KEY);
+if (rawTc) {
+const parsedTc = JSON.parse(rawTc);
+if (parsedTc && typeof parsedTc === 'object') {
+tcStore.rate = parsedTc.rate !== undefined ? String(parsedTc.rate) : '';
+tcStore.workers = parsedTc.workers && typeof parsedTc.workers === 'object' ? parsedTc.workers : {};
+}
+}
+} catch (e) {}
+function saveTcStore() {
+try {
+localStorage.setItem(TC_STORAGE_KEY, JSON.stringify(tcStore));
+} catch (e) {}
+}
+function ensureWorkerExtra(workerId) {
+if (!tcStore.workers[workerId]) {
+tcStore.workers[workerId] = { customId: '', tamUng: '' };
+}
+return tcStore.workers[workerId];
+}
+function parseNum(val) {
+if (val === '' || val === null || val === undefined) return 0;
+const cleaned = String(val).replace(/,/g, '').trim();
+const n = parseFloat(cleaned);
+return isNaN(n) ? 0 : n;
+}
+function formatComma(n) {
+const rounded = Math.round(n * 100) / 100;
+const parts = String(rounded).split('.');
+parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+return parts.join('.');
+}
+function formatInputComma(raw) {
+const str = String(raw);
+if (!str) return '';
+const hasDot = str.indexOf('.') !== -1;
+const parts = str.replace(/,/g, '').split('.');
+const intPart = parts[0].replace(/\D/g, '');
+if (!intPart && !hasDot) return '';
+const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+if (hasDot) {
+const decPart = (parts[1] || '').replace(/\D/g, '');
+return formattedInt + '.' + decPart;
+}
+return formattedInt;
+}
+const rateInputEl = document.getElementById('tcRateInput');
+if (rateInputEl && tcStore.rate) {
+rateInputEl.value = formatInputComma(tcStore.rate);
+}
+function recalcTotalsOnly() {
+const filterIdEl = document.getElementById('tcFilterIdInput');
+const searchEl = document.getElementById('tcSearchInput');
+const filterIdVal = (filterIdEl ? filterIdEl.value : '').trim().toLowerCase();
+const searchVal = (searchEl ? searchEl.value : '').trim().toLowerCase();
+const rateNum = parseNum(rateInputEl ? rateInputEl.value : tcStore.rate);
+let sumNc = 0;
+let sumTienCong = 0;
+let sumTamUng = 0;
+let sumThucLanh = 0;
+appState.workers.forEach(function (worker, idx) {
+const extra = ensureWorkerExtra(worker.id);
+const idText = String(extra.customId || '').toLowerCase();
+const sttText = String(idx + 1).toLowerCase();
+const nameText = String(worker.name || '').toLowerCase();
+const ncVal = calcWorkerNC(worker.id);
+const ncText = String(ncVal).toLowerCase();
+const tuText = String(extra.tamUng || '').toLowerCase();
+if (filterIdVal && idText.indexOf(filterIdVal) === -1) return;
+if (searchVal) {
+const matchAny =
+idText.indexOf(searchVal) !== -1 ||
+sttText.indexOf(searchVal) !== -1 ||
+nameText.indexOf(searchVal) !== -1 ||
+ncText.indexOf(searchVal) !== -1 ||
+tuText.indexOf(searchVal) !== -1;
+if (!matchAny) return;
+}
+const tienCongVal = Math.round(rateNum * ncVal * 100) / 100;
+const tamUngVal = parseNum(extra.tamUng);
+const thucLanhVal = Math.round((tienCongVal - tamUngVal) * 100) / 100;
+sumNc += ncVal;
+sumTienCong += tienCongVal;
+sumTamUng += tamUngVal;
+sumThucLanh += thucLanhVal;
+});
+document.getElementById('tcTotalNc').textContent = formatComma(sumNc);
+document.getElementById('tcTotalTienCong').textContent = formatComma(sumTienCong);
+document.getElementById('tcTotalTamUng').textContent = formatComma(sumTamUng);
+document.getElementById('tcTotalThucLanh').textContent = formatComma(sumThucLanh);
+}
+window.renderTienCongTable = function () {
+const tbody = document.getElementById('tienCongBody');
+if (!tbody) return;
+const filterIdEl = document.getElementById('tcFilterIdInput');
+const searchEl = document.getElementById('tcSearchInput');
+const filterIdVal = (filterIdEl ? filterIdEl.value : '').trim().toLowerCase();
+const searchVal = (searchEl ? searchEl.value : '').trim().toLowerCase();
+const rateNum = parseNum(rateInputEl ? rateInputEl.value : tcStore.rate);
+tbody.innerHTML = '';
+let sumNc = 0;
+let sumTienCong = 0;
+let sumTamUng = 0;
+let sumThucLanh = 0;
+const indexedWorkers = appState.workers.map(function (w, idx) {
+return { worker: w, stt: idx + 1 };
+});
+const filtered = indexedWorkers.filter(function (item) {
+const worker = item.worker;
+const extra = ensureWorkerExtra(worker.id);
+const idText = String(extra.customId || '').toLowerCase();
+const sttText = String(item.stt).toLowerCase();
+const nameText = String(worker.name || '').toLowerCase();
+const ncText = String(calcWorkerNC(worker.id)).toLowerCase();
+const tuText = String(extra.tamUng || '').toLowerCase();
+if (filterIdVal && idText.indexOf(filterIdVal) === -1) {
+return false;
+}
+if (searchVal) {
+const matchAny =
+idText.indexOf(searchVal) !== -1 ||
+sttText.indexOf(searchVal) !== -1 ||
+nameText.indexOf(searchVal) !== -1 ||
+ncText.indexOf(searchVal) !== -1 ||
+tuText.indexOf(searchVal) !== -1;
+if (!matchAny) return false;
+}
+return true;
+});
+if (filtered.length === 0) {
+const tr = document.createElement('tr');
+const td = document.createElement('td');
+td.colSpan = 7;
+td.style.padding = '24px';
+td.style.color = '#64748b';
+td.textContent = 'Không có dữ liệu phù hợp.';
+tr.appendChild(td);
+tbody.appendChild(tr);
+document.getElementById('tcTotalNc').textContent = '0';
+document.getElementById('tcTotalTienCong').textContent = '0';
+document.getElementById('tcTotalTamUng').textContent = '0';
+document.getElementById('tcTotalThucLanh').textContent = '0';
+return;
+}
+filtered.forEach(function (item) {
+const worker = item.worker;
+const extra = ensureWorkerExtra(worker.id);
+const ncVal = calcWorkerNC(worker.id);
+const tienCongVal = Math.round(rateNum * ncVal * 100) / 100;
+const tamUngVal = parseNum(extra.tamUng);
+const thucLanhVal = Math.round((tienCongVal - tamUngVal) * 100) / 100;
+sumNc += ncVal;
+sumTienCong += tienCongVal;
+sumTamUng += tamUngVal;
+sumThucLanh += thucLanhVal;
+const tr = document.createElement('tr');
+const tdId = document.createElement('td');
+const spanId = document.createElement('span');
+spanId.className = 'tc-id-plain';
+spanId.contentEditable = 'true';
+spanId.textContent = extra.customId || '';
+spanId.addEventListener('input', function () {
+extra.customId = spanId.textContent;
+saveTcStore();
+});
+tdId.appendChild(spanId);
+tr.appendChild(tdId);
+const tdStt = document.createElement('td');
+tdStt.textContent = String(item.stt);
+tr.appendChild(tdStt);
+const tdName = document.createElement('td');
+tdName.textContent = worker.name;
+tr.appendChild(tdName);
+const tdNc = document.createElement('td');
+tdNc.className = 'tc-nc-val';
+tdNc.textContent = formatComma(ncVal);
+tr.appendChild(tdNc);
+const tdTienCong = document.createElement('td');
+tdTienCong.className = 'tc-tien-cong-val';
+tdTienCong.textContent = formatComma(tienCongVal);
+tr.appendChild(tdTienCong);
+const tdTamUng = document.createElement('td');
+tdTamUng.style.textAlign = 'center';
+const inputTamUng = document.createElement('input');
+inputTamUng.type = 'text';
+inputTamUng.inputMode = 'numeric';
+inputTamUng.className = 'tc-tam-ung-plain';
+inputTamUng.value = extra.tamUng ? formatInputComma(extra.tamUng) : '';
+inputTamUng.addEventListener('input', function () {
+const formatted = formatInputComma(inputTamUng.value);
+extra.tamUng = formatted.replace(/,/g, '');
+saveTcStore();
+if (inputTamUng.value !== formatted) {
+inputTamUng.value = formatted;
+}
+const curRate = parseNum(rateInputEl ? rateInputEl.value : tcStore.rate);
+const curTienCong = Math.round(curRate * ncVal * 100) / 100;
+const curTamUng = parseNum(extra.tamUng);
+const curThucLanh = Math.round((curTienCong - curTamUng) * 100) / 100;
+tdThucLanh.textContent = formatComma(curThucLanh);
+recalcTotalsOnly();
+});
+tdTamUng.appendChild(inputTamUng);
+tr.appendChild(tdTamUng);
+const tdThucLanh = document.createElement('td');
+tdThucLanh.className = 'tc-thuc-lanh';
+tdThucLanh.textContent = formatComma(thucLanhVal);
+tr.appendChild(tdThucLanh);
+tbody.appendChild(tr);
+});
+document.getElementById('tcTotalNc').textContent = formatComma(sumNc);
+document.getElementById('tcTotalTienCong').textContent = formatComma(sumTienCong);
+document.getElementById('tcTotalTamUng').textContent = formatComma(sumTamUng);
+document.getElementById('tcTotalThucLanh').textContent = formatComma(sumThucLanh);
+};
+if (rateInputEl) {
+rateInputEl.addEventListener('input', function () {
+const formatted = formatInputComma(rateInputEl.value);
+tcStore.rate = formatted.replace(/,/g, '');
+saveTcStore();
+if (rateInputEl.value !== formatted) {
+rateInputEl.value = formatted;
+}
+const curRate = parseNum(tcStore.rate);
+const rows = document.querySelectorAll('#tienCongBody tr');
+rows.forEach(function (tr) {
+const ncCell = tr.querySelector('.tc-nc-val');
+const tcCell = tr.querySelector('.tc-tien-cong-val');
+const tuInput = tr.querySelector('.tc-tam-ung-plain');
+const tlCell = tr.querySelector('.tc-thuc-lanh');
+if (ncCell && tcCell && tlCell) {
+const nc = parseNum(ncCell.textContent);
+const tc = Math.round(curRate * nc * 100) / 100;
+const tu = tuInput ? parseNum(tuInput.value) : 0;
+const tl = Math.round((tc - tu) * 100) / 100;
+tcCell.textContent = formatComma(tc);
+tlCell.textContent = formatComma(tl);
+}
+});
+recalcTotalsOnly();
+});
+}
+const filterIdInput = document.getElementById('tcFilterIdInput');
+const searchInput = document.getElementById('tcSearchInput');
+if (filterIdInput) {
+filterIdInput.addEventListener('input', window.renderTienCongTable);
+}
+if (searchInput) {
+searchInput.addEventListener('input', window.renderTienCongTable);
+}
+window.renderTienCongTable();
+})();
+})();
+</script>
+<script>
+(function () {
+const menuToggleBtn = document.getElementById('menuToggleBtn');
+const sideMenuDrawer = document.getElementById('sideMenuDrawer');
+const sideMenuBackdrop = document.getElementById('sideMenuBackdrop');
+const menuItems = document.querySelectorAll('.side-menu-item');
+const viewport = document.getElementById('pagesViewport');
+const headerSub = document.getElementById('appHeaderSub');
+const order = ['bcc', 'tien-cong'];
+const pages = {
+'bcc': document.getElementById('bccPage'),
+'tien-cong': document.getElementById('tienCongPage')
+};
+const subtitles = {
+'bcc': 'Quản lý ngày công nhân viên',
+'tien-cong': 'Tính tiền công & thực lãnh'
+};
+const EASE = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)';
+let current = 'bcc';
+let animating = false;
+function openMenu() {
+sideMenuDrawer.classList.add('open');
+sideMenuBackdrop.classList.add('open');
+}
+function closeMenu() {
+sideMenuDrawer.classList.remove('open');
+sideMenuBackdrop.classList.remove('open');
+}
+function isMenuOpen() {
+return sideMenuDrawer.classList.contains('open');
+}
+function begin(targetName) {
+const dir = order.indexOf(targetName) > order.indexOf(current) ? 1 : -1;
+const cur = pages[current];
+const tgt = pages[targetName];
+tgt.classList.remove('page-hidden');
+if (targetName === 'tien-cong' && typeof window.renderTienCongTable === 'function') {
+window.renderTienCongTable();
+}
+viewport.classList.add('is-sliding');
+viewport.style.minHeight = Math.max(cur.offsetHeight, tgt.offsetHeight) + 'px';
+tgt.style.position = 'absolute';
+tgt.style.top = '0';
+tgt.style.left = '0';
+tgt.style.right = '0';
+cur.style.transition = 'none';
+tgt.style.transition = 'none';
+return { dir: dir, cur: cur, tgt: tgt, name: targetName };
+}
+function place(ctx, offset) {
+const W = viewport.clientWidth;
+ctx.cur.style.transform = 'translate3d(' + offset + 'px,0,0)';
+ctx.tgt.style.transform = 'translate3d(' + (ctx.dir * W + offset) + 'px,0,0)';
+}
+function finish(ctx, commit) {
+const W = viewport.clientWidth;
+animating = true;
+ctx.cur.style.transition = EASE;
+ctx.tgt.style.transition = EASE;
+void viewport.offsetWidth;
+if (commit) {
+ctx.cur.style.transform = 'translate3d(' + (-ctx.dir * W) + 'px,0,0)';
+ctx.tgt.style.transform = 'translate3d(0,0,0)';
+headerSub.style.opacity = '0';
+} else {
+ctx.cur.style.transform = 'translate3d(0,0,0)';
+ctx.tgt.style.transform = 'translate3d(' + (ctx.dir * W) + 'px,0,0)';
+}
+let done = false;
+function end() {
+if (done) return;
+done = true;
+[ctx.cur, ctx.tgt].forEach(function (el) {
+el.style.transition = '';
+el.style.transform = '';
+el.style.position = '';
+el.style.top = '';
+el.style.left = '';
+el.style.right = '';
+});
+if (commit) {
+ctx.cur.classList.add('page-hidden');
+current = ctx.name;
+menuItems.forEach(function (item) {
+item.classList.toggle('active', item.getAttribute('data-page') === current);
+});
+headerSub.textContent = subtitles[current];
+headerSub.style.opacity = '1';
+closeMenu();
+} else {
+ctx.tgt.classList.add('page-hidden');
+}
+viewport.classList.remove('is-sliding');
+viewport.style.minHeight = '';
+animating = false;
+}
+ctx.tgt.addEventListener('transitionend', function (e) {
+if (e.propertyName === 'transform') end();
+}, { once: true });
+setTimeout(end, 420);
+}
+function goTo(name) {
+if (animating) return;
+if (name === current) { closeMenu(); return; }
+const ctx = begin(name);
+place(ctx, 0);
+finish(ctx, true);
+}
+menuToggleBtn.addEventListener('click', function () {
+if (isMenuOpen()) closeMenu(); else openMenu();
+});
+sideMenuBackdrop.addEventListener('click', closeMenu);
+menuItems.forEach(function (item) {
+item.addEventListener('click', function () {
+goTo(item.getAttribute('data-page'));
+});
+});
+let mode = 'idle';      // idle | pending | drag | ignore
+let startX = 0, startY = 0, lockX = 0;
+let lastX = 0, lastT = 0, vel = 0, lastOffset = 0;
+let scroller = null;
+let ctx = null;
+function findXScroller(el) {
+while (el && el !== viewport && el !== document.body) {
+if (el.nodeType === 1) {
+const ox = getComputedStyle(el).overflowX;
+if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 1) {
+return el;
+}
+}
+el = el.parentNode;
+}
+return null;
+}
+function scrollerCanMove(el, dx) {
+if (!el) return false;
+if (dx < 0) return el.scrollLeft < el.scrollWidth - el.clientWidth - 1;
+return el.scrollLeft > 1;
+}
+document.addEventListener('touchstart', function (e) {
+if (animating || e.touches.length !== 1) { mode = 'ignore'; return; }
+const t = e.touches[0];
+startX = lastX = t.clientX;
+startY = t.clientY;
+lastT = e.timeStamp;
+vel = 0;
+lastOffset = 0;
+const blocked = isMenuOpen() || startX <= 36 ||
+(e.target.closest && e.target.closest('input, select, textarea, [contenteditable="true"], .modal-backdrop'));
+mode = blocked ? 'ignore' : 'pending';
+scroller = findXScroller(e.target);
+}, { passive: true });
+document.addEventListener('touchmove', function (e) {
+if (mode === 'ignore' || mode === 'idle') return;
+const t = e.touches[0];
+const x = t.clientX;
+const y = t.clientY;
+if (mode === 'pending') {
+const dx = x - startX;
+const dy = y - startY;
+if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+if (Math.abs(dx) <= Math.abs(dy) * 1.2) { mode = 'ignore'; return; }
+const idx = order.indexOf(current) + (dx < 0 ? 1 : -1);
+if (idx < 0 || idx >= order.length) { mode = 'ignore'; return; }
+if (scrollerCanMove(scroller, dx)) { mode = 'ignore'; return; }
+ctx = begin(order[idx]);
+lockX = x;
+mode = 'drag';
+}
+if (mode === 'drag') {
+if (e.cancelable) e.preventDefault();
+const W = viewport.clientWidth;
+let off = x - lockX;
+if (ctx.dir === 1) off = Math.max(-W, Math.min(0, off));
+else off = Math.min(W, Math.max(0, off));
+place(ctx, off);
+lastOffset = off;
+const dt = e.timeStamp - lastT;
+if (dt > 0) vel = 0.7 * vel + 0.3 * ((x - lastX) / dt);
+lastX = x;
+lastT = e.timeStamp;
+}
+}, { passive: false });
+function endDrag(cancelled) {
+if (mode !== 'drag') { mode = 'idle'; return; }
+const W = viewport.clientWidth;
+const progress = Math.abs(lastOffset) / W;
+const v = -ctx.dir * vel; // dương = đang vuốt đúng hướng chuyển trang
+const commit = !cancelled && (progress > 0.3 || (v > 0.45 && Math.abs(lastOffset) > 24));
+finish(ctx, commit);
+ctx = null;
+mode = 'idle';
+}
+document.addEventListener('touchend', function () { endDrag(false); }, { passive: true });
+document.addEventListener('touchcancel', function () { endDrag(true); }, { passive: true });
+let menuStartX = 0, menuStartY = 0, canSwipeOpen = false;
+document.addEventListener('touchstart', function (e) {
+if (e.touches.length !== 1) return;
+menuStartX = e.touches[0].clientX;
+menuStartY = e.touches[0].clientY;
+canSwipeOpen = !isMenuOpen() && menuStartX <= 36;
+}, { passive: true });
+document.addEventListener('touchend', function (e) {
+if (e.changedTouches.length !== 1) return;
+const dx = e.changedTouches[0].clientX - menuStartX;
+const dy = e.changedTouches[0].clientY - menuStartY;
+if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+if (canSwipeOpen && dx > 40) openMenu();
+else if (isMenuOpen() && dx < -40) closeMenu();
+}, { passive: true });
+})();
+</script>
+<script>
+(function () {
+function toast(msg) {
+const t = document.getElementById('toast');
+if (!t) return;
+t.textContent = msg;
+t.classList.add('show');
+clearTimeout(toast._t);
+toast._t = setTimeout(function () { t.classList.remove('show'); }, 1800);
+}
+function collectRows() {
+const rows = [];
+document.querySelectorAll('#tienCongBody tr').forEach(function (tr) {
+const cells = tr.children;
+if (cells.length < 7) return;
+const row = [];
+for (let i = 0; i < 7; i++) {
+const inp = cells[i].querySelector('input');
+row.push((inp ? inp.value : cells[i].textContent).trim());
+}
+rows.push(row);
+});
+const foot = [];
+['tcTotalNc', 'tcTotalTienCong', 'tcTotalTamUng', 'tcTotalThucLanh'].forEach(function (id) {
+const el = document.getElementById(id);
+foot.push(el ? el.textContent.trim() : '');
+});
+return { rows: rows, foot: foot };
+}
+function renderPages(data, title, subtitle) {
+const W = 1240, H = 1754, M = 80;
+const font = '"Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const colW = [70, 70, 290, 70, 190, 150, 200];
+const sum = colW.reduce(function (a, b) { return a + b; }, 0);
+const scale = (W - 2 * M) / sum;
+const cw = colW.map(function (w) { return w * scale; });
+const heads = ['ID', 'STT', 'Tên', 'NC', 'Tiền Công', 'Tạm Ứng', 'Thực Lãnh'];
+const rowH = 52, headH = 58, topFirst = 230, topNext = M;
+const pages = [];
+let idx = 0;
+const total = data.rows.length;
+function newCanvas() {
+const c = document.createElement('canvas');
+c.width = W; c.height = H;
+const g = c.getContext('2d');
+g.fillStyle = '#ffffff';
+g.fillRect(0, 0, W, H);
+g.textBaseline = 'middle';
+return { c: c, g: g };
+}
+function cellText(g, text, x, y, w, align, color, bold) {
+g.font = (bold ? '700 ' : '500 ') + '24px ' + font;
+g.fillStyle = color;
+let t = text;
+const pad = 12;
+while (t.length > 1 && g.measureText(t).width > w - pad * 2) t = t.slice(0, -1);
+if (t !== text) t = t.slice(0, -1) + '…';
+g.textAlign = align;
+const tx = align === 'left' ? x + pad : (align === 'right' ? x + w - pad : x + w / 2);
+g.fillText(t, tx, y);
+}
+function drawHead(g, y) {
+let x = M;
+g.fillStyle = '#4472c4';
+g.fillRect(M, y, W - 2 * M, headH);
+heads.forEach(function (h, i) {
+cellText(g, h, x, y + headH / 2, cw[i], 'center', '#ffffff', true);
+x += cw[i];
+});
+return y + headH;
+}
+function hline(g, y) {
+g.strokeStyle = '#cbd5e1';
+g.lineWidth = 1.5;
+g.beginPath(); g.moveTo(M, y); g.lineTo(W - M, y); g.stroke();
+}
+let first = true;
+do {
+const pg = newCanvas();
+const g = pg.g;
+let y = topNext;
+if (first) {
+g.textAlign = 'center';
+g.fillStyle = '#0d2440';
+g.font = '800 46px ' + font;
+g.fillText(title, W / 2, 110);
+g.fillStyle = '#475569';
+g.font = '500 26px ' + font;
+g.fillText(subtitle, W / 2, 165);
+y = topFirst;
+}
+const tableTop = y;
+y = drawHead(g, y);
+const bottomLimit = H - M - rowH * 2;
+while (idx < total && y + rowH <= bottomLimit) {
+const r = data.rows[idx];
+if (idx % 2 === 1) {
+g.fillStyle = '#f8fafc';
+g.fillRect(M, y, W - 2 * M, rowH);
+}
+let x = M;
+r.forEach(function (val, i) {
+let color = '#0f172a', align = 'center';
+if (i === 2) align = 'left';
+if (i === 3) color = '#dc2626';
+if (i === 4) color = '#1d4ed8';
+if (i === 6) color = '#dc2626';
+cellText(g, val, x, y + rowH / 2, cw[i], align, color, i >= 3);
+x += cw[i];
+});
+y += rowH;
+hline(g, y);
+idx++;
+}
+const isLast = idx >= total;
+if (isLast) {
+g.fillStyle = '#d9e1f2';
+g.fillRect(M, y, W - 2 * M, rowH + 4);
+const yy = y + (rowH + 4) / 2;
+cellText(g, 'TỔNG', M + cw[0] + cw[1], yy, cw[2], 'center', '#dc2626', true);
+let x = M + cw[0] + cw[1] + cw[2];
+const cols = [['#1d4ed8', 3], ['#1d4ed8', 4], ['#dc2626', 5], ['#dc2626', 6]];
+cols.forEach(function (c, k) {
+cellText(g, data.foot[k], x, yy, cw[c[1]], 'center', c[0], true);
+x += cw[c[1]];
+});
+y += rowH + 4;
+}
+g.strokeStyle = '#cbd5e1';
+g.lineWidth = 1.5;
+let vx = M;
+for (let i = 0; i <= cw.length; i++) {
+g.beginPath(); g.moveTo(vx, tableTop + headH); g.lineTo(vx, y); g.stroke();
+vx += cw[i] || 0;
+}
+hline(g, y);
+pages.push(pg.c);
+first = false;
+} while (idx < total);
+const n = pages.length;
+pages.forEach(function (c, i) {
+const g = c.getContext('2d');
+g.textAlign = 'center';
+g.fillStyle = '#94a3b8';
+g.font = '500 20px ' + font;
+g.fillText('Trang ' + (i + 1) + '/' + n, W / 2, H - 40);
+});
+return pages;
+}
+function buildPdf(canvases) {
+const enc = new TextEncoder();
+const parts = [];
+const offsets = [];
+let len = 0;
+function push(x) {
+const b = typeof x === 'string' ? enc.encode(x) : x;
+parts.push(b);
+len += b.length;
+}
+function obj(n, body) { offsets[n] = len; push(n + ' 0 obj\n'); push(body); push('\nendobj\n'); }
+const PW = 595.28, PH = 841.89;
+const n = canvases.length;
+push('%PDF-1.4\n');
+obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+const kids = [];
+for (let i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>');
+canvases.forEach(function (c, i) {
+const pageN = 3 + i * 3, contN = pageN + 1, imgN = pageN + 2;
+const b64 = c.toDataURL('image/jpeg', 0.92).split(',')[1];
+const bin = atob(b64);
+const bytes = new Uint8Array(bin.length);
+for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+obj(pageN, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + imgN + ' 0 R >> >> /Contents ' + contN + ' 0 R >>');
+const content = 'q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q';
+obj(contN, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+offsets[imgN] = len;
+push(imgN + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + c.width + ' /Height ' + c.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bytes.length + ' >>\nstream\n');
+push(bytes);
+push('\nendstream\nendobj\n');
+});
+const total = 3 + n * 3;
+const xref = len;
+let x = 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+for (let i = 1; i < total; i++) x += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+push(x);
+push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+return new Blob(parts, { type: 'application/pdf' });
+}
+document.getElementById('tcExportPdfBtn').addEventListener('click', function () {
+try {
+const data = collectRows();
+if (!data.rows.length) { toast('Không có dữ liệu để xuất'); return; }
+const month = document.getElementById('mpLabel').dataset.m;
+const year = document.getElementById('mpLabel').dataset.y;
+const rate = (document.getElementById('tcRateInput').value || '').trim();
+const sub = 'Tháng ' + month + '/' + year + (rate ? '  •  ' + rate + ' đ / 1 ngày công' : '');
+const blob = buildPdf(renderPages(data, 'YAKEN - BẢNG TIỀN CÔNG', sub));
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'Tien_Cong_T' + month + '_' + year + '.pdf';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+toast('Đã xuất file PDF');
+} catch (err) {
+toast('Không xuất được PDF');
+}
+});
+})();
+</script>
+<script>
+(function () {
+const BCC_KEY = 'bang_cham_cong_v2';
+const TC_KEY = 'tien_cong_data_v2';
+const NAME_KEY = 'bcc_last_import_name';
+const FLAG_KEY = 'bcc_import_done_flag';
+function toast(msg) {
+const t = document.getElementById('toast');
+if (!t) return;
+t.textContent = msg;
+t.classList.add('show');
+clearTimeout(toast._t);
+toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+function readJson(key) {
+try {
+const raw = localStorage.getItem(key);
+return raw ? JSON.parse(raw) : null;
+} catch (e) { return null; }
+}
+const nameEl = document.getElementById('jsonImportName');
+const importBtn = document.getElementById('jsonImportBtn');
+const exportBtn = document.getElementById('jsonExportBtn');
+const fileInput = document.getElementById('jsonImportInput');
+function showFileName() {
+let n = '';
+try { n = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+if (n) {
+nameEl.textContent = 'Đã nhập: ' + n;
+nameEl.classList.add('show');
+} else {
+nameEl.textContent = '';
+nameEl.classList.remove('show');
+}
+}
+showFileName();
+try { localStorage.removeItem(NAME_KEY); } catch (e) {}
+try {
+const done = sessionStorage.getItem(FLAG_KEY);
+if (done) {
+sessionStorage.removeItem(FLAG_KEY);
+toast('Đã nhập file: ' + done);
+}
+} catch (e) {}
+function askConfirm(message, onYes) {
+const bd = document.createElement('div');
+bd.className = 'io-dialog-backdrop';
+const box = document.createElement('div');
+box.className = 'io-dialog';
+const p = document.createElement('p');
+p.textContent = message;
+const actions = document.createElement('div');
+actions.className = 'io-dialog-actions';
+const no = document.createElement('button');
+no.type = 'button';
+no.className = 'btn';
+no.textContent = 'Hủy';
+const yes = document.createElement('button');
+yes.type = 'button';
+yes.className = 'btn btn-primary';
+yes.textContent = 'Nhập';
+function close() { if (bd.parentNode) bd.parentNode.removeChild(bd); }
+no.addEventListener('click', close);
+yes.addEventListener('click', function () { close(); onYes(); });
+actions.appendChild(no);
+actions.appendChild(yes);
+box.appendChild(p);
+box.appendChild(actions);
+bd.appendChild(box);
+document.body.appendChild(bd);
+}
+exportBtn.addEventListener('click', function () {
+try {
+const bcc = readJson(BCC_KEY);
+if (!bcc) { toast('Chưa có dữ liệu để xuất'); return; }
+const payload = {
+app: 'BCC_YAKEN',
+version: 1,
+exportedAt: new Date().toISOString(),
+bcc: bcc,
+tienCong: readJson(TC_KEY)
+};
+const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+const d = new Date();
+const pad = function (n) { return String(n).padStart(2, '0'); };
+const inputName = prompt('Nhập tên file (để trống sẽ dùng tên mặc định "YAKEN-BCC"):', '');
+if (inputName === null) { return; }
+let baseName = String(inputName).replace(/\.json$/i, '').replace(/[\\\/:*?"<>|]/g, '').trim();
+if (!baseName) baseName = 'YAKEN-BCC';
+const fname = baseName + '.json';
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = fname;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+toast('Đã xuất file: ' + fname);
+} catch (err) {
+toast('Không xuất được file JSON');
+}
+});
+importBtn.addEventListener('click', function () {
+fileInput.value = '';
+fileInput.click();
+});
+fileInput.addEventListener('change', function () {
+const file = fileInput.files && fileInput.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onerror = function () { toast('Không đọc được file'); };
+reader.onload = function () {
+let data;
+try {
+data = JSON.parse(String(reader.result));
+} catch (e) {
+toast('File không phải JSON hợp lệ');
+return;
+}
+const bcc = data && data.bcc ? data.bcc : data;
+if (!bcc || !Array.isArray(bcc.workers)) {
+toast('File không đúng định dạng dữ liệu BCC');
+return;
+}
+const tc = data && data.bcc ? data.tienCong : null;
+askConfirm('Nhập file "' + file.name + '" sẽ thay thế toàn bộ dữ liệu hiện tại. Tiếp tục?', function () {
+try {
+localStorage.setItem(BCC_KEY, JSON.stringify(bcc));
+if (tc && typeof tc === 'object') {
+localStorage.setItem(TC_KEY, JSON.stringify(tc));
+}
+localStorage.setItem(NAME_KEY, file.name);
+try { sessionStorage.setItem(FLAG_KEY, file.name); } catch (e) {}
+} catch (err) {
+toast('Không lưu được dữ liệu');
+return;
+}
+showFileName();
+toast('Đã nhập file: ' + file.name);
+setTimeout(function () { location.reload(); }, 350);
+});
+};
+reader.readAsText(file);
+});
+})();
+</script>
 </body>
 </html>
