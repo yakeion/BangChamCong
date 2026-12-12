@@ -180,10 +180,6 @@ color: #0f172a;
 color: #1d4ed8;
 font-size: 16px;
 }
-.summary-divider {
-color: #94a3b8;
-margin: 0 2px;
-}
 .summary-total {
 color: #dc2626;
 font-size: 16px;
@@ -332,7 +328,7 @@ border-right: 1px solid #334155;
 border-bottom: 1px solid #334155;
 }
 tbody tr td {
-height: 34px;
+height: 27px;
 font-size: 14px;
 }
 tbody tr:hover td.col-sticky-1,
@@ -833,7 +829,7 @@ max-height: 75vh;
 -webkit-overflow-scrolling: touch;
 }
 table.tc-table {
-width: auto;
+width: 100%;
 table-layout: auto;
 border-collapse: collapse;
 }
@@ -848,7 +844,6 @@ font-weight: 600;
 vertical-align: middle;
 white-space: nowrap;
 }
-table.tc-table th:nth-child(3),
 table.tc-table td:nth-child(3) {
 text-align: left;
 }
@@ -988,10 +983,13 @@ required
 <div class="hint-text">
 💡 Chạm vào ô ngày để chấm công: <strong>Trống → 1 → 0.5 → Trống</strong> (Nhấn giữ hoặc double-click để nhập số lẻ)
 </div>
+<div style="display:flex; flex-wrap:wrap; gap:6px;">
 <div class="summary-badge" id="totalSummary">
-Nhân công: <span class="summary-workers" id="workerCountVal">9</span>
-<span class="summary-divider">|</span>
-Tổng công tháng: <span class="summary-total" id="totalMonthNCVal">19</span>
+Nhân công: <span class="summary-workers" id="workerCountVal"></span>
+</div>
+<div class="summary-badge" id="totalSummary">
+Tổng công tháng: <span class="summary-total" id="totalMonthNCVal"></span>
+</div>
 </div>
 </div>
 <div class="table-wrapper" id="tableWrapper">
@@ -1653,11 +1651,21 @@ const rateInputEl = document.getElementById('tcRateInput');
 if (rateInputEl && tcStore.rate) {
 rateInputEl.value = formatInputComma(tcStore.rate);
 }
+function tcNorm(x) {
+return String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+}
+function tcMatchAny(cells, q) {
+const qNoComma = q.replace(/,/g, '');
+return cells.some(function (c) {
+const t = tcNorm(c);
+return t.indexOf(q) !== -1 || t.replace(/,/g, '').indexOf(qNoComma) !== -1;
+});
+}
 function recalcTotalsOnly() {
 const filterIdEl = document.getElementById('tcFilterIdInput');
 const searchEl = document.getElementById('tcSearchInput');
-const filterIdVal = (filterIdEl ? filterIdEl.value : '').trim().toLowerCase();
-const searchVal = (searchEl ? searchEl.value : '').trim().toLowerCase();
+const filterIdVal = tcNorm(filterIdEl ? filterIdEl.value : '');
+const searchVal = tcNorm(searchEl ? searchEl.value : '');
 const rateNum = parseNum(rateInputEl ? rateInputEl.value : tcStore.rate);
 let sumNc = 0;
 let sumTienCong = 0;
@@ -1671,14 +1679,13 @@ const nameText = String(worker.name || '').toLowerCase();
 const ncVal = calcWorkerNC(worker.id);
 const ncText = String(ncVal).toLowerCase();
 const tuText = String(extra.tamUng || '').toLowerCase();
-if (filterIdVal && idText.indexOf(filterIdVal) === -1) return;
+if (filterIdVal && tcNorm(idText).indexOf(filterIdVal) === -1) return;
 if (searchVal) {
-const matchAny =
-idText.indexOf(searchVal) !== -1 ||
-sttText.indexOf(searchVal) !== -1 ||
-nameText.indexOf(searchVal) !== -1 ||
-ncText.indexOf(searchVal) !== -1 ||
-tuText.indexOf(searchVal) !== -1;
+const _ncN = parseFloat(ncText) || 0;
+const _tcN = Math.round(rateNum * _ncN * 100) / 100;
+const _tuN = parseNum(extra.tamUng);
+const _tlN = Math.round((_tcN - _tuN) * 100) / 100;
+const matchAny = tcMatchAny([idText, sttText, nameText, formatComma(_ncN), formatComma(_tcN), tuText, formatComma(_tlN)], searchVal);
 if (!matchAny) return;
 }
 const tienCongVal = Math.round(rateNum * ncVal * 100) / 100;
@@ -1699,8 +1706,8 @@ const tbody = document.getElementById('tienCongBody');
 if (!tbody) return;
 const filterIdEl = document.getElementById('tcFilterIdInput');
 const searchEl = document.getElementById('tcSearchInput');
-const filterIdVal = (filterIdEl ? filterIdEl.value : '').trim().toLowerCase();
-const searchVal = (searchEl ? searchEl.value : '').trim().toLowerCase();
+const filterIdVal = tcNorm(filterIdEl ? filterIdEl.value : '');
+const searchVal = tcNorm(searchEl ? searchEl.value : '');
 const rateNum = parseNum(rateInputEl ? rateInputEl.value : tcStore.rate);
 tbody.innerHTML = '';
 let sumNc = 0;
@@ -1718,16 +1725,15 @@ const sttText = String(item.stt).toLowerCase();
 const nameText = String(worker.name || '').toLowerCase();
 const ncText = String(calcWorkerNC(worker.id)).toLowerCase();
 const tuText = String(extra.tamUng || '').toLowerCase();
-if (filterIdVal && idText.indexOf(filterIdVal) === -1) {
+if (filterIdVal && tcNorm(idText).indexOf(filterIdVal) === -1) {
 return false;
 }
 if (searchVal) {
-const matchAny =
-idText.indexOf(searchVal) !== -1 ||
-sttText.indexOf(searchVal) !== -1 ||
-nameText.indexOf(searchVal) !== -1 ||
-ncText.indexOf(searchVal) !== -1 ||
-tuText.indexOf(searchVal) !== -1;
+const _ncN = parseFloat(ncText) || 0;
+const _tcN = Math.round(rateNum * _ncN * 100) / 100;
+const _tuN = parseNum(extra.tamUng);
+const _tlN = Math.round((_tcN - _tuN) * 100) / 100;
+const matchAny = tcMatchAny([idText, sttText, nameText, formatComma(_ncN), formatComma(_tcN), tuText, formatComma(_tlN)], searchVal);
 if (!matchAny) return false;
 }
 return true;
